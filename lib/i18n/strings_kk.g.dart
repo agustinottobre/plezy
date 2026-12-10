@@ -327,6 +327,10 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Бөлім тақырыптарында әрдайым сервер атын көрсету.';
 	@override String get groupLibrariesByServer => 'Кітапханаларды сервер бойынша топтау';
 	@override String get groupLibrariesByServerDescription => 'Мүйістік мәзірдегі кітапханаларды серверлер бойынша топтау.';
+	@override String get collapseServerLibrariesByDefault => 'Сервер кітапханаларын әдепкі бойынша жию';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Мүйістік мәзірде әр сервердің астындағы кітапханалар тізімін жиылған күйде бастау.';
+	@override String get showHiddenLibrariesInSidebar => 'Мүйістік мәзірде жасырылған кітапханаларды көрсету';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Мүйістік мәзірдегі кітапханалар астында жиылатын \'Жасырылған\' бөлімін көрсету.';
 	@override String get alwaysKeepSidebarOpen => 'Сүйістік мәзірді әрдайым ашық ұстау';
 	@override String get alwaysKeepSidebarOpenDescription => 'Бүйірлік мәзір ашық күйінде қалады, мазмұн аймағы соған бейімделеді';
 	@override String get showUnwatchedCount => 'Көрілмегендер санын көрсету';
@@ -1257,7 +1261,6 @@ class _Translations$connections$kk extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => '${displayName} профиліне қосу: Plex, Jellyfin, Emby немесе басқа қосылым';
 	@override String sessionExpiredOne({required Object name}) => '${name} үшін сеанс мерзімі өтті';
-	@override String sessionExpiredMany({required Object count}) => '${count} сервер үшін сеанс мерзімі өтті';
 	@override String accessDeniedOne({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты';
 	@override String accessDeniedMany({required Object count}) => '${count} сервер бұл тіркелгіге кіруден бас тартты';
 	@override String get signInAgain => 'Қайтадан кіру';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$kk extends Translations$playlists$en {
 	@override String get errorAdding => 'Тізімге қосу мүмкін болмады';
 	@override String get errorReordering => 'Қайта реттеу мүмкін болмады';
 	@override String get errorRemoving => 'Тізімнен өшіру мүмкін болмады';
+	@override String get rename => 'Ойнату тізімінің атын өзгерту';
+	@override String get renamed => 'Ойнату тізімінің аты өзгертілді';
+	@override String get errorRenaming => 'Ойнату тізімінің атын өзгерту сәтсіз аяқталды';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsKk {
 			'settings.showServerNameOnHubsDescription' => 'Бөлім тақырыптарында әрдайым сервер атын көрсету.',
 			'settings.groupLibrariesByServer' => 'Кітапханаларды сервер бойынша топтау',
 			'settings.groupLibrariesByServerDescription' => 'Мүйістік мәзірдегі кітапханаларды серверлер бойынша топтау.',
+			'settings.collapseServerLibrariesByDefault' => 'Сервер кітапханаларын әдепкі бойынша жию',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Мүйістік мәзірде әр сервердің астындағы кітапханалар тізімін жиылған күйде бастау.',
+			'settings.showHiddenLibrariesInSidebar' => 'Мүйістік мәзірде жасырылған кітапханаларды көрсету',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Мүйістік мәзірдегі кітапханалар астында жиылатын \'Жасырылған\' бөлімін көрсету.',
 			'settings.alwaysKeepSidebarOpen' => 'Сүйістік мәзірді әрдайым ашық ұстау',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Бүйірлік мәзір ашық күйінде қалады, мазмұн аймағы соған бейімделеді',
 			'settings.showUnwatchedCount' => 'Көрілмегендер санын көрсету',
@@ -3906,12 +3916,12 @@ extension on TranslationsKk {
 			'themeEditor.colors' => 'Түстер',
 			'themeEditor.preview' => 'Алдын ала қарау',
 			'themeEditor.slots.bg' => 'Фон',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Беткі қабат',
 			'themeEditor.slots.outline' => 'Контур',
 			'themeEditor.slots.text' => 'Мәтін',
 			'themeEditor.slots.textMuted' => 'Қосалқы мәтін',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Мөлдірлік',
 			'themeEditor.hexHint' => '#RRGGBB немесе #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsKk {
 			'profiles.profileNameHint' => 'мысалы, Қонақтар, Балалар',
 			'profiles.pinProtectionOptional' => 'PIN қорғанысы (қосымша)',
 			'profiles.pinExplain' => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Жалғастыру',
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
 			'connections.sectionTitle' => 'Қосылымдар',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} профиліне қосу: Plex, Jellyfin, Emby немесе басқа қосылым',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} үшін сеанс мерзімі өтті',
-			'connections.sessionExpiredMany' => ({required Object count}) => '${count} сервер үшін сеанс мерзімі өтті',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сервер бұл тіркелгіге кіруден бас тартты',
 			'connections.signInAgain' => 'Қайтадан кіру',
@@ -4935,11 +4944,11 @@ extension on TranslationsKk {
 			'liveTv.recordSettings.endLate' => 'Кешірек аяқтау (секунд)',
 			'liveTv.recordSettings.newOnly' => 'Тек жаңа эпизодтар',
 			'liveTv.recordSettings.anyChannel' => 'Кез келген арнадан жазу',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Кез келген уақытта жазу',
 			'liveTv.recordSettings.skipInLibrary' => 'Кітапханада бар эпизодтарды өткізіп жіберу',
 			'liveTv.recordSettings.keepUpTo' => 'Сақталатын эпизодтар',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 барлық эпизодты сақтайды',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} мин кейін басталады',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsKk {
 			'playlists.errorAdding' => 'Тізімге қосу мүмкін болмады',
 			'playlists.errorReordering' => 'Қайта реттеу мүмкін болмады',
 			'playlists.errorRemoving' => 'Тізімнен өшіру мүмкін болмады',
+			'playlists.rename' => 'Ойнату тізімінің атын өзгерту',
+			'playlists.renamed' => 'Ойнату тізімінің аты өзгертілді',
+			'playlists.errorRenaming' => 'Ойнату тізімінің атын өзгерту сәтсіз аяқталды',
 			'music.goToAlbum' => 'Альбомға өту',
 			'music.goToArtist' => 'Орындаушыға өту',
 			'music.instantMix' => 'Сәттік микс',
@@ -5446,14 +5458,14 @@ extension on TranslationsKk {
 			'performanceOverlay.memory' => 'Жады',
 			'performanceOverlay.uiFps' => 'Интерфейс (UI) FPS',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Бағдарламалық',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Аппараттық',
 			'performanceOverlay.tunnelingActive' => 'Белсенді',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} сәтсіз аяқталды)',

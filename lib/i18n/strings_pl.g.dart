@@ -327,6 +327,10 @@ class _Translations$settings$pl extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Zawsze pokazuj nazwy serwerów w tytułach sekcji.';
 	@override String get groupLibrariesByServer => 'Grupuj biblioteki według serwera';
 	@override String get groupLibrariesByServerDescription => 'Grupuj biblioteki paska bocznego pod każdym serwerem multimediów.';
+	@override String get collapseServerLibrariesByDefault => 'Domyślnie zwijaj biblioteki serwerów';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Rozpoczynaj ze zwiniętymi listami bibliotek pod każdym serwerem na pasku bocznym.';
+	@override String get showHiddenLibrariesInSidebar => 'Pokaż ukryte biblioteki na pasku bocznym';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Wyświetlaj zwijaną sekcję \'Ukryte\' pod bibliotekami na pasku bocznym.';
 	@override String get alwaysKeepSidebarOpen => 'Zawsze utrzymuj panel boczny otwarty';
 	@override String get alwaysKeepSidebarOpenDescription => 'Panel boczny jest rozwinięty, a obszar treści dostosowuje się';
 	@override String get showUnwatchedCount => 'Pokaż liczbę nieobejrzanych';
@@ -1265,7 +1269,6 @@ class _Translations$connections$pl extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Zaloguj się przez Plex lub połącz serwer Jellyfin albo Emby';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Dodaj do ${displayName}: Plex, Jellyfin, Emby lub połączenie innego profilu';
 	@override String sessionExpiredOne({required Object name}) => 'Sesja wygasła dla ${name}';
-	@override String sessionExpiredMany({required Object count}) => 'Sesja wygasła dla ${count} serwerów';
 	@override String accessDeniedOne({required Object name}) => '${name} odmówił dostępu temu kontu';
 	@override String accessDeniedMany({required Object count}) => 'Odmowa dostępu dla tego konta na ${count} serwerach';
 	@override String get signInAgain => 'Zaloguj się ponownie';
@@ -1770,6 +1773,9 @@ class _Translations$playlists$pl extends Translations$playlists$en {
 	@override String get errorAdding => 'Nie udało się dodać do playlisty';
 	@override String get errorReordering => 'Nie udało się zmienić kolejności elementu playlisty';
 	@override String get errorRemoving => 'Nie udało się usunąć z playlisty';
+	@override String get rename => 'Zmień nazwę playlisty';
+	@override String get renamed => 'Nazwa playlisty zmieniona';
+	@override String get errorRenaming => 'Nie udało się zmienić nazwy playlisty';
 }
 
 // Path: music
@@ -3634,6 +3640,10 @@ extension on TranslationsPl {
 			'settings.showServerNameOnHubsDescription' => 'Zawsze pokazuj nazwy serwerów w tytułach sekcji.',
 			'settings.groupLibrariesByServer' => 'Grupuj biblioteki według serwera',
 			'settings.groupLibrariesByServerDescription' => 'Grupuj biblioteki paska bocznego pod każdym serwerem multimediów.',
+			'settings.collapseServerLibrariesByDefault' => 'Domyślnie zwijaj biblioteki serwerów',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Rozpoczynaj ze zwiniętymi listami bibliotek pod każdym serwerem na pasku bocznym.',
+			'settings.showHiddenLibrariesInSidebar' => 'Pokaż ukryte biblioteki na pasku bocznym',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Wyświetlaj zwijaną sekcję \'Ukryte\' pod bibliotekami na pasku bocznym.',
 			'settings.alwaysKeepSidebarOpen' => 'Zawsze utrzymuj panel boczny otwarty',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Panel boczny jest rozwinięty, a obszar treści dostosowuje się',
 			'settings.showUnwatchedCount' => 'Pokaż liczbę nieobejrzanych',
@@ -3930,12 +3940,12 @@ extension on TranslationsPl {
 			'themeEditor.colors' => 'Kolory',
 			'themeEditor.preview' => 'Podgląd',
 			'themeEditor.slots.bg' => 'Tło',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Powierzchnia',
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Tekst drugorzędny',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Akcent',
 			'themeEditor.opacity' => 'Krycie',
 			'themeEditor.hexHint' => '#RRGGBB lub #AARRGGBB',
@@ -4444,17 +4454,16 @@ extension on TranslationsPl {
 			'profiles.profileNameHint' => 'np. Goście, Dzieci, Salon',
 			'profiles.pinProtectionOptional' => 'Ochrona PIN-em (opcjonalnie)',
 			'profiles.pinExplain' => 'Do przełączania profili wymagany jest 4-cyfrowy PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Kontynuuj',
 			'profiles.pinsDontMatch' => 'PIN-y nie pasują',
 			'profiles.tokenIdentityMismatch' => 'Token profilu Plex został powiązany z nieoczekiwanym serwerem',
 			'connections.sectionTitle' => 'Połączenia',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Dodaj połączenie',
 			'connections.addConnectionSubtitleNoProfile' => 'Zaloguj się przez Plex lub połącz serwer Jellyfin albo Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Dodaj do ${displayName}: Plex, Jellyfin, Emby lub połączenie innego profilu',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sesja wygasła dla ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Sesja wygasła dla ${count} serwerów',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} odmówił dostępu temu kontu',
 			'connections.accessDeniedMany' => ({required Object count}) => 'Odmowa dostępu dla tego konta na ${count} serwerach',
 			'connections.signInAgain' => 'Zaloguj się ponownie',
@@ -4959,11 +4968,11 @@ extension on TranslationsPl {
 			'liveTv.recordSettings.endLate' => 'Zakończ później (sekundy)',
 			'liveTv.recordSettings.newOnly' => 'Tylko nowe odcinki',
 			'liveTv.recordSettings.anyChannel' => 'Nagrywaj na dowolnym kanale',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Nagrywaj o dowolnej porze',
 			'liveTv.recordSettings.skipInLibrary' => 'Pomijaj odcinki już obecne w bibliotece',
 			'liveTv.recordSettings.keepUpTo' => 'Odcinki do zachowania',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 zachowuje wszystkie odcinki',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Rozpocznie się za ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} o ${time}',
@@ -5018,6 +5027,9 @@ extension on TranslationsPl {
 			'playlists.errorAdding' => 'Nie udało się dodać do playlisty',
 			'playlists.errorReordering' => 'Nie udało się zmienić kolejności elementu playlisty',
 			'playlists.errorRemoving' => 'Nie udało się usunąć z playlisty',
+			'playlists.rename' => 'Zmień nazwę playlisty',
+			'playlists.renamed' => 'Nazwa playlisty zmieniona',
+			'playlists.errorRenaming' => 'Nie udało się zmienić nazwy playlisty',
 			'music.goToAlbum' => 'Przejdź do albumu',
 			'music.goToArtist' => 'Przejdź do wykonawcy',
 			'music.instantMix' => 'Miks błyskawiczny',
@@ -5470,14 +5482,14 @@ extension on TranslationsPl {
 			'performanceOverlay.memory' => 'Pamięć',
 			'performanceOverlay.uiFps' => 'FPS interfejsu',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android (sprzętowy)',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA (sprzętowy)',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm (sprzętowy)',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek (sprzętowy)',
 			'performanceOverlay.decoderExynosHw' => 'Exynos (sprzętowy)',
 			'performanceOverlay.decoderSoftware' => 'Programowy',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Sprzętowy',
 			'performanceOverlay.tunnelingActive' => 'Aktywne',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (niepowodzenia: ${failures})',

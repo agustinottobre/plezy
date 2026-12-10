@@ -327,6 +327,10 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Bölmə başlıqlarında həmişə server adlarını göstər.';
 	@override String get groupLibrariesByServer => 'Kitabxanaları serverə görə qrupla';
 	@override String get groupLibrariesByServerDescription => 'Yan menyu kitabxanalarını hər media serverinin altında qruplaşdır.';
+	@override String get collapseServerLibrariesByDefault => 'Server kitabxanalarını standart olaraq qatla';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Yan menyuda hər serverin altındakı kitabxana siyahılarını bükülmüş başladın.';
+	@override String get showHiddenLibrariesInSidebar => 'Yan menyuda gizli kitabxanaları göstər';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Yan menyudakı kitabxanaların altında qatlana bilən \'Gizli\' bölməsini göstərin.';
 	@override String get alwaysKeepSidebarOpen => 'Yan menyunu həmişə açıq saxla';
 	@override String get alwaysKeepSidebarOpenDescription => 'Yan menyu genişlənmiş qalır və məzmun sahəsi buna uyğunlaşır';
 	@override String get showUnwatchedCount => 'Baxılmamış sayını göstər';
@@ -1257,7 +1261,6 @@ class _Translations$connections$az extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => '${displayName} profilinə əlavə et: Plex, Jellyfin, Emby və ya başqa profil qoşulması';
 	@override String sessionExpiredOne({required Object name}) => '${name} üçün seansın vaxtı bitdi';
-	@override String sessionExpiredMany({required Object count}) => '${count} server üçün seansın vaxtı bitdi';
 	@override String accessDeniedOne({required Object name}) => '${name} bu hesaba girişi rədd etdi';
 	@override String accessDeniedMany({required Object count}) => '${count} server bu hesaba girişi rədd etdi';
 	@override String get signInAgain => 'Yenidən daxil ol';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$az extends Translations$playlists$en {
 	@override String get errorAdding => 'Oynatma siyahısına əlavə edilə bilmədi';
 	@override String get errorReordering => 'Element yenidən sıralana bilmədi';
 	@override String get errorRemoving => 'Oynatma siyahısından silinə bilmədi';
+	@override String get rename => 'Pleylistin adını dəyişdir';
+	@override String get renamed => 'Pleylistin adı dəyişdirildi';
+	@override String get errorRenaming => 'Pleylistin adını dəyişdirmək alınmadı';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsAz {
 			'settings.showServerNameOnHubsDescription' => 'Bölmə başlıqlarında həmişə server adlarını göstər.',
 			'settings.groupLibrariesByServer' => 'Kitabxanaları serverə görə qrupla',
 			'settings.groupLibrariesByServerDescription' => 'Yan menyu kitabxanalarını hər media serverinin altında qruplaşdır.',
+			'settings.collapseServerLibrariesByDefault' => 'Server kitabxanalarını standart olaraq qatla',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Yan menyuda hər serverin altındakı kitabxana siyahılarını bükülmüş başladın.',
+			'settings.showHiddenLibrariesInSidebar' => 'Yan menyuda gizli kitabxanaları göstər',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Yan menyudakı kitabxanaların altında qatlana bilən \'Gizli\' bölməsini göstərin.',
 			'settings.alwaysKeepSidebarOpen' => 'Yan menyunu həmişə açıq saxla',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yan menyu genişlənmiş qalır və məzmun sahəsi buna uyğunlaşır',
 			'settings.showUnwatchedCount' => 'Baxılmamış sayını göstər',
@@ -3906,12 +3916,12 @@ extension on TranslationsAz {
 			'themeEditor.colors' => 'Rənglər',
 			'themeEditor.preview' => 'Önizləmə',
 			'themeEditor.slots.bg' => 'Arxa fon',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Səth',
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Mətn',
 			'themeEditor.slots.textMuted' => 'Köməkçi mətn',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Vurğu',
 			'themeEditor.opacity' => 'Şəffaflıq',
 			'themeEditor.hexHint' => '#RRGGBB və ya #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsAz {
 			'profiles.profileNameHint' => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı',
 			'profiles.pinProtectionOptional' => 'PIN mühafizəsi (istəyə bağlı)',
 			'profiles.pinExplain' => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Davam et',
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
 			'connections.sectionTitle' => 'Qoşulmalar',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Qoşulma əlavə et',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profilinə əlavə et: Plex, Jellyfin, Emby və ya başqa profil qoşulması',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} üçün seansın vaxtı bitdi',
-			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server üçün seansın vaxtı bitdi',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesaba girişi rədd etdi',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server bu hesaba girişi rədd etdi',
 			'connections.signInAgain' => 'Yenidən daxil ol',
@@ -4935,11 +4944,11 @@ extension on TranslationsAz {
 			'liveTv.recordSettings.endLate' => 'Gec bitir (saniyə)',
 			'liveTv.recordSettings.newOnly' => 'Yalnız yeni epizodlar',
 			'liveTv.recordSettings.anyChannel' => 'İstənilən kanalda yaz',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'İstənilən vaxt yaz',
 			'liveTv.recordSettings.skipInLibrary' => 'Kitabxanada artıq olan epizodları ötür',
 			'liveTv.recordSettings.keepUpTo' => 'Saxlanılacaq epizodlar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 bütün epizodları saxlayır',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} dəq sonra başlayır',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, saat ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsAz {
 			'playlists.errorAdding' => 'Oynatma siyahısına əlavə edilə bilmədi',
 			'playlists.errorReordering' => 'Element yenidən sıralana bilmədi',
 			'playlists.errorRemoving' => 'Oynatma siyahısından silinə bilmədi',
+			'playlists.rename' => 'Pleylistin adını dəyişdir',
+			'playlists.renamed' => 'Pleylistin adı dəyişdirildi',
+			'playlists.errorRenaming' => 'Pleylistin adını dəyişdirmək alınmadı',
 			'music.goToAlbum' => 'Alboma keç',
 			'music.goToArtist' => 'İfaçıya keç',
 			'music.instantMix' => 'Anında qarışıq',
@@ -5446,14 +5458,14 @@ extension on TranslationsAz {
 			'performanceOverlay.memory' => 'Yaddaş',
 			'performanceOverlay.uiFps' => 'Arayüz (UI) FPS-i',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Proqram təminatı',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Aparat təminatı',
 			'performanceOverlay.tunnelingActive' => 'Aktiv',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} uğursuz)',

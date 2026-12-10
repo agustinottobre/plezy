@@ -327,6 +327,10 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Toujours afficher les noms des serveurs dans les titres des hubs.';
 	@override String get groupLibrariesByServer => 'Grouper les bibliothèques par serveur';
 	@override String get groupLibrariesByServerDescription => 'Regrouper les bibliothèques de la barre latérale par serveur multimédia.';
+	@override String get collapseServerLibrariesByDefault => 'Replier les bibliothèques de serveur par défaut';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Commencer avec les listes de bibliothèques repliées sous chaque serveur dans la barre latérale.';
+	@override String get showHiddenLibrariesInSidebar => 'Afficher les bibliothèques masquées dans la barre latérale';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Afficher la section repliable \'Masquées\' sous les bibliothèques dans la barre latérale.';
 	@override String get alwaysKeepSidebarOpen => 'Toujours garder la barre latérale ouverte';
 	@override String get alwaysKeepSidebarOpenDescription => 'La barre latérale reste étendue et la zone de contenu s\'adapte';
 	@override String get showUnwatchedCount => 'Afficher le nombre d’éléments non vus';
@@ -1257,7 +1261,6 @@ class _Translations$connections$fr extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Connectez-vous avec Plex ou connectez un serveur Jellyfin ou Emby';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Ajouter à ${displayName} : Plex, Jellyfin, Emby ou une autre connexion de profil';
 	@override String sessionExpiredOne({required Object name}) => 'Session expirée pour ${name}';
-	@override String sessionExpiredMany({required Object count}) => 'Session expirée pour ${count} serveurs';
 	@override String accessDeniedOne({required Object name}) => '${name} a refusé l\'accès à ce compte';
 	@override String accessDeniedMany({required Object count}) => '${count} serveurs ont refusé l\'accès à ce compte';
 	@override String get signInAgain => 'Se reconnecter';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$fr extends Translations$playlists$en {
 	@override String get errorAdding => 'Échec de l’ajout à la playlist';
 	@override String get errorReordering => 'Échec de la réorganisation de l’élément de la playlist';
 	@override String get errorRemoving => 'Échec du retrait de l’élément de la playlist';
+	@override String get rename => 'Renommer la liste de lecture';
+	@override String get renamed => 'Liste de lecture renommée';
+	@override String get errorRenaming => 'Échec du renommage de la liste de lecture';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsFr {
 			'settings.showServerNameOnHubsDescription' => 'Toujours afficher les noms des serveurs dans les titres des hubs.',
 			'settings.groupLibrariesByServer' => 'Grouper les bibliothèques par serveur',
 			'settings.groupLibrariesByServerDescription' => 'Regrouper les bibliothèques de la barre latérale par serveur multimédia.',
+			'settings.collapseServerLibrariesByDefault' => 'Replier les bibliothèques de serveur par défaut',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Commencer avec les listes de bibliothèques repliées sous chaque serveur dans la barre latérale.',
+			'settings.showHiddenLibrariesInSidebar' => 'Afficher les bibliothèques masquées dans la barre latérale',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Afficher la section repliable \'Masquées\' sous les bibliothèques dans la barre latérale.',
 			'settings.alwaysKeepSidebarOpen' => 'Toujours garder la barre latérale ouverte',
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barre latérale reste étendue et la zone de contenu s\'adapte',
 			'settings.showUnwatchedCount' => 'Afficher le nombre d’éléments non vus',
@@ -3906,12 +3916,12 @@ extension on TranslationsFr {
 			'themeEditor.colors' => 'Couleurs',
 			'themeEditor.preview' => 'Aperçu',
 			'themeEditor.slots.bg' => 'Arrière-plan',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Surface',
 			'themeEditor.slots.outline' => 'Contour',
 			'themeEditor.slots.text' => 'Texte',
 			'themeEditor.slots.textMuted' => 'Texte secondaire',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Opacité',
 			'themeEditor.hexHint' => '#RRGGBB ou #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsFr {
 			'profiles.profileNameHint' => 'ex. Invités, Enfants, Salon familial',
 			'profiles.pinProtectionOptional' => 'Protection par PIN (optionnelle)',
 			'profiles.pinExplain' => 'PIN à 4 chiffres requis pour changer de profil.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Continuer',
 			'profiles.pinsDontMatch' => 'Les PIN ne correspondent pas',
 			'profiles.tokenIdentityMismatch' => 'Le jeton du profil Plex correspond à un serveur inattendu',
 			'connections.sectionTitle' => 'Connexions',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Ajouter une connexion',
 			'connections.addConnectionSubtitleNoProfile' => 'Connectez-vous avec Plex ou connectez un serveur Jellyfin ou Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Ajouter à ${displayName} : Plex, Jellyfin, Emby ou une autre connexion de profil',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Session expirée pour ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Session expirée pour ${count} serveurs',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} a refusé l\'accès à ce compte',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} serveurs ont refusé l\'accès à ce compte',
 			'connections.signInAgain' => 'Se reconnecter',
@@ -4935,11 +4944,11 @@ extension on TranslationsFr {
 			'liveTv.recordSettings.endLate' => 'Terminer en retard (secondes)',
 			'liveTv.recordSettings.newOnly' => 'Uniquement les nouveaux épisodes',
 			'liveTv.recordSettings.anyChannel' => 'Enregistrer sur n’importe quelle chaîne',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Enregistrer à n’importe quelle heure',
 			'liveTv.recordSettings.skipInLibrary' => 'Ignorer les épisodes déjà présents dans la bibliothèque',
 			'liveTv.recordSettings.keepUpTo' => 'Épisodes à conserver',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 conserve tous les épisodes',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Commence dans ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} à ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsFr {
 			'playlists.errorAdding' => 'Échec de l’ajout à la playlist',
 			'playlists.errorReordering' => 'Échec de la réorganisation de l’élément de la playlist',
 			'playlists.errorRemoving' => 'Échec du retrait de l’élément de la playlist',
+			'playlists.rename' => 'Renommer la liste de lecture',
+			'playlists.renamed' => 'Liste de lecture renommée',
+			'playlists.errorRenaming' => 'Échec du renommage de la liste de lecture',
 			'music.goToAlbum' => 'Aller à l\'album',
 			'music.goToArtist' => 'Aller à l\'artiste',
 			'music.instantMix' => 'Mix instantané',
@@ -5446,14 +5458,14 @@ extension on TranslationsFr {
 			'performanceOverlay.memory' => 'Mémoire',
 			'performanceOverlay.uiFps' => 'FPS UI',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Matériel Android',
 			'performanceOverlay.decoderNvidiaHw' => 'Matériel NVIDIA',
 			'performanceOverlay.decoderQualcommHw' => 'Matériel Qualcomm',
 			'performanceOverlay.decoderMediatekHw' => 'Matériel MediaTek',
 			'performanceOverlay.decoderExynosHw' => 'Matériel Exynos',
 			'performanceOverlay.decoderSoftware' => 'Logiciel',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Matériel',
 			'performanceOverlay.tunnelingActive' => 'Actif',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} échecs)',

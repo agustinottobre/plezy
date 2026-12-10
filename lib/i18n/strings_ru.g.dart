@@ -327,6 +327,10 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Всегда показывать имена серверов в заголовках разделов.';
 	@override String get groupLibrariesByServer => 'Группировать библиотеки по серверам';
 	@override String get groupLibrariesByServerDescription => 'Группировать библиотеки боковой панели по медиасерверам.';
+	@override String get collapseServerLibrariesByDefault => 'Сворачивать библиотеки серверов по умолчанию';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Отображать списки библиотек под каждым сервером на боковой панели свёрнутыми.';
+	@override String get showHiddenLibrariesInSidebar => 'Показывать скрытые библиотеки на боковой панели';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Отображать сворачиваемый раздел \'Скрытые\' под библиотеками на боковой панели.';
 	@override String get alwaysKeepSidebarOpen => 'Всегда держать боковую панель открытой';
 	@override String get alwaysKeepSidebarOpenDescription => 'Боковая панель остаётся развёрнутой, область контента подстраивается';
 	@override String get showUnwatchedCount => 'Показывать количество непросмотренных';
@@ -1265,7 +1269,6 @@ class _Translations$connections$ru extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Войдите через Plex или подключите сервер Jellyfin или Emby';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Добавить к ${displayName}: Plex, Jellyfin, Emby или подключение другого профиля';
 	@override String sessionExpiredOne({required Object name}) => 'Сессия истекла для ${name}';
-	@override String sessionExpiredMany({required Object count}) => 'Сессия истекла для ${count} серверов';
 	@override String accessDeniedOne({required Object name}) => '${name} отказал в доступе этой учётной записи';
 	@override String accessDeniedMany({required Object count}) => 'Доступ для этой учётной записи запрещён на ${count} серверах';
 	@override String get signInAgain => 'Войти снова';
@@ -1770,6 +1773,9 @@ class _Translations$playlists$ru extends Translations$playlists$en {
 	@override String get errorAdding => 'Не удалось добавить в плейлист';
 	@override String get errorReordering => 'Не удалось переупорядочить элемент плейлиста';
 	@override String get errorRemoving => 'Не удалось удалить из плейлиста';
+	@override String get rename => 'Переименовать плейлист';
+	@override String get renamed => 'Плейлист переименован';
+	@override String get errorRenaming => 'Не удалось переименовать плейлист';
 }
 
 // Path: music
@@ -3634,6 +3640,10 @@ extension on TranslationsRu {
 			'settings.showServerNameOnHubsDescription' => 'Всегда показывать имена серверов в заголовках разделов.',
 			'settings.groupLibrariesByServer' => 'Группировать библиотеки по серверам',
 			'settings.groupLibrariesByServerDescription' => 'Группировать библиотеки боковой панели по медиасерверам.',
+			'settings.collapseServerLibrariesByDefault' => 'Сворачивать библиотеки серверов по умолчанию',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Отображать списки библиотек под каждым сервером на боковой панели свёрнутыми.',
+			'settings.showHiddenLibrariesInSidebar' => 'Показывать скрытые библиотеки на боковой панели',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Отображать сворачиваемый раздел \'Скрытые\' под библиотеками на боковой панели.',
 			'settings.alwaysKeepSidebarOpen' => 'Всегда держать боковую панель открытой',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Боковая панель остаётся развёрнутой, область контента подстраивается',
 			'settings.showUnwatchedCount' => 'Показывать количество непросмотренных',
@@ -3930,12 +3940,12 @@ extension on TranslationsRu {
 			'themeEditor.colors' => 'Цвета',
 			'themeEditor.preview' => 'Предпросмотр',
 			'themeEditor.slots.bg' => 'Фон',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Поверхность',
 			'themeEditor.slots.outline' => 'Обводка',
 			'themeEditor.slots.text' => 'Текст',
 			'themeEditor.slots.textMuted' => 'Второстепенный текст',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Непрозрачность',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
@@ -4444,17 +4454,16 @@ extension on TranslationsRu {
 			'profiles.profileNameHint' => 'например, Гости, Дети, Семейная комната',
 			'profiles.pinProtectionOptional' => 'Защита PIN-кодом (необязательно)',
 			'profiles.pinExplain' => 'Для переключения профилей нужен 4-значный PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Продолжить',
 			'profiles.pinsDontMatch' => 'PIN-коды не совпадают',
 			'profiles.tokenIdentityMismatch' => 'Токен профиля Plex указал на неожиданный сервер',
 			'connections.sectionTitle' => 'Подключения',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Добавить подключение',
 			'connections.addConnectionSubtitleNoProfile' => 'Войдите через Plex или подключите сервер Jellyfin или Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Добавить к ${displayName}: Plex, Jellyfin, Emby или подключение другого профиля',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Сессия истекла для ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Сессия истекла для ${count} серверов',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
 			'connections.accessDeniedMany' => ({required Object count}) => 'Доступ для этой учётной записи запрещён на ${count} серверах',
 			'connections.signInAgain' => 'Войти снова',
@@ -4959,11 +4968,11 @@ extension on TranslationsRu {
 			'liveTv.recordSettings.endLate' => 'Заканчивать позже (секунды)',
 			'liveTv.recordSettings.newOnly' => 'Только новые эпизоды',
 			'liveTv.recordSettings.anyChannel' => 'Записывать на любом канале',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Записывать в любое время',
 			'liveTv.recordSettings.skipInLibrary' => 'Пропускать эпизоды, уже имеющиеся в библиотеке',
 			'liveTv.recordSettings.keepUpTo' => 'Сколько эпизодов хранить',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 — хранить все эпизоды',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Начало через ${minutes} мин',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
@@ -5018,6 +5027,9 @@ extension on TranslationsRu {
 			'playlists.errorAdding' => 'Не удалось добавить в плейлист',
 			'playlists.errorReordering' => 'Не удалось переупорядочить элемент плейлиста',
 			'playlists.errorRemoving' => 'Не удалось удалить из плейлиста',
+			'playlists.rename' => 'Переименовать плейлист',
+			'playlists.renamed' => 'Плейлист переименован',
+			'playlists.errorRenaming' => 'Не удалось переименовать плейлист',
 			'music.goToAlbum' => 'Перейти к альбому',
 			'music.goToArtist' => 'Перейти к исполнителю',
 			'music.instantMix' => 'Быстрый микс',
@@ -5470,14 +5482,14 @@ extension on TranslationsRu {
 			'performanceOverlay.memory' => 'Память',
 			'performanceOverlay.uiFps' => 'FPS интерфейса',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android, аппаратный',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA, аппаратный',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm, аппаратный',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek, аппаратный',
 			'performanceOverlay.decoderExynosHw' => 'Exynos, аппаратный',
 			'performanceOverlay.decoderSoftware' => 'Программный',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Аппаратный',
 			'performanceOverlay.tunnelingActive' => 'Активно',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (ошибок: ${failures})',

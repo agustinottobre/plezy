@@ -327,6 +327,10 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'ハブのタイトルに常にサーバー名を表示します。';
 	@override String get groupLibrariesByServer => 'サーバーごとにライブラリをグループ化';
 	@override String get groupLibrariesByServerDescription => 'サイドバーのライブラリをメディアサーバーごとにまとめます。';
+	@override String get collapseServerLibrariesByDefault => 'デフォルトでサーバーライブラリを折りたたむ';
+	@override String get collapseServerLibrariesByDefaultDescription => 'サイドバーの各サーバー下のライブラリリストを折りたたんだ状態で開始します。';
+	@override String get showHiddenLibrariesInSidebar => 'サイドバーに非表示のライブラリを表示';
+	@override String get showHiddenLibrariesInSidebarDescription => 'サイドバーのライブラリの下に折りたたみ可能な「非表示」セクションを表示します。';
 	@override String get alwaysKeepSidebarOpen => 'サイドバーを常に開いておく';
 	@override String get alwaysKeepSidebarOpenDescription => 'サイドバーを展開したままにし、コンテンツ領域を幅に合わせて調整します';
 	@override String get showUnwatchedCount => '未視聴数を表示';
@@ -1253,7 +1257,6 @@ class _Translations$connections$ja extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => '${displayName}に追加：Plex、Jellyfin、Emby、または別のプロフィールの接続';
 	@override String sessionExpiredOne({required Object name}) => '${name} のセッションの有効期限が切れました';
-	@override String sessionExpiredMany({required Object count}) => '${count} 台のサーバーのセッションの有効期限が切れました';
 	@override String accessDeniedOne({required Object name}) => '${name} がこのアカウントへのアクセスを拒否しました';
 	@override String accessDeniedMany({required Object count}) => '${count} 台のサーバーがこのアカウントへのアクセスを拒否しました';
 	@override String get signInAgain => '再度サインイン';
@@ -1746,6 +1749,9 @@ class _Translations$playlists$ja extends Translations$playlists$en {
 	@override String get errorAdding => 'プレイリストへの追加に失敗しました';
 	@override String get errorReordering => 'プレイリストアイテムの並べ替えに失敗しました';
 	@override String get errorRemoving => 'プレイリストからの削除に失敗しました';
+	@override String get rename => 'プレイリスト名を変更';
+	@override String get renamed => 'プレイリスト名を変更しました';
+	@override String get errorRenaming => 'プレイリスト名の変更に失敗しました';
 }
 
 // Path: music
@@ -3598,6 +3604,10 @@ extension on TranslationsJa {
 			'settings.showServerNameOnHubsDescription' => 'ハブのタイトルに常にサーバー名を表示します。',
 			'settings.groupLibrariesByServer' => 'サーバーごとにライブラリをグループ化',
 			'settings.groupLibrariesByServerDescription' => 'サイドバーのライブラリをメディアサーバーごとにまとめます。',
+			'settings.collapseServerLibrariesByDefault' => 'デフォルトでサーバーライブラリを折りたたむ',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'サイドバーの各サーバー下のライブラリリストを折りたたんだ状態で開始します。',
+			'settings.showHiddenLibrariesInSidebar' => 'サイドバーに非表示のライブラリを表示',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'サイドバーのライブラリの下に折りたたみ可能な「非表示」セクションを表示します。',
 			'settings.alwaysKeepSidebarOpen' => 'サイドバーを常に開いておく',
 			'settings.alwaysKeepSidebarOpenDescription' => 'サイドバーを展開したままにし、コンテンツ領域を幅に合わせて調整します',
 			'settings.showUnwatchedCount' => '未視聴数を表示',
@@ -3894,12 +3904,12 @@ extension on TranslationsJa {
 			'themeEditor.colors' => '色',
 			'themeEditor.preview' => 'プレビュー',
 			'themeEditor.slots.bg' => '背景',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'サーフェス',
 			'themeEditor.slots.outline' => '枠線',
 			'themeEditor.slots.text' => 'テキスト',
 			'themeEditor.slots.textMuted' => '補助テキスト',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'アクセント',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB または #AARRGGBB',
@@ -4408,17 +4418,16 @@ extension on TranslationsJa {
 			'profiles.profileNameHint' => '例：ゲスト、キッズ、ファミリールーム',
 			'profiles.pinProtectionOptional' => 'PIN保護（オプション）',
 			'profiles.pinExplain' => 'プロフィール切り替えには4桁のPINが必要です。',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
 			'connections.sectionTitle' => '接続',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName}に追加：Plex、Jellyfin、Emby、または別のプロフィールの接続',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} のセッションの有効期限が切れました',
-			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 台のサーバーのセッションの有効期限が切れました',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} がこのアカウントへのアクセスを拒否しました',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台のサーバーがこのアカウントへのアクセスを拒否しました',
 			'connections.signInAgain' => '再度サインイン',
@@ -4923,11 +4932,11 @@ extension on TranslationsJa {
 			'liveTv.recordSettings.endLate' => '遅めに終了（秒）',
 			'liveTv.recordSettings.newOnly' => '新しいエピソードのみ',
 			'liveTv.recordSettings.anyChannel' => 'すべてのチャンネルで録画',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'すべての時間帯で録画',
 			'liveTv.recordSettings.skipInLibrary' => 'ライブラリにあるエピソードをスキップ',
 			'liveTv.recordSettings.keepUpTo' => '保持するエピソード数',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 ですべてのエピソードを保持',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}分後に開始',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
@@ -4982,6 +4991,9 @@ extension on TranslationsJa {
 			'playlists.errorAdding' => 'プレイリストへの追加に失敗しました',
 			'playlists.errorReordering' => 'プレイリストアイテムの並べ替えに失敗しました',
 			'playlists.errorRemoving' => 'プレイリストからの削除に失敗しました',
+			'playlists.rename' => 'プレイリスト名を変更',
+			'playlists.renamed' => 'プレイリスト名を変更しました',
+			'playlists.errorRenaming' => 'プレイリスト名の変更に失敗しました',
 			'music.goToAlbum' => 'アルバムへ移動',
 			'music.goToArtist' => 'アーティストへ移動',
 			'music.instantMix' => 'インスタントミックス',
@@ -5434,14 +5446,14 @@ extension on TranslationsJa {
 			'performanceOverlay.memory' => 'メモリ',
 			'performanceOverlay.uiFps' => 'UI FPS',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'ソフトウェア',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'ハードウェア',
 			'performanceOverlay.tunnelingActive' => '有効',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted}（${failures}件失敗）',

@@ -84,6 +84,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$downloads$en downloads = Translations$downloads$en.internal(_root);
 	late final Translations$shaders$en shaders = Translations$shaders$en.internal(_root);
 	late final Translations$companionRemote$en companionRemote = Translations$companionRemote$en.internal(_root);
+	late final Translations$deviceTransfer$en deviceTransfer = Translations$deviceTransfer$en.internal(_root);
 	late final Translations$videoSettings$en videoSettings = Translations$videoSettings$en.internal(_root);
 	late final Translations$performanceOverlay$en performanceOverlay = Translations$performanceOverlay$en.internal(_root);
 	late final Translations$externalPlayer$en externalPlayer = Translations$externalPlayer$en.internal(_root);
@@ -322,6 +323,12 @@ class Translations$common$en {
 
 	/// en: 'Reconnect'
 	String get reconnect => 'Reconnect';
+
+	/// en: 'Offline'
+	String get offline => 'Offline';
+
+	/// en: 'Online'
+	String get online => 'Online';
 
 	/// en: 'View All'
 	String get viewAll => 'View All';
@@ -649,6 +656,18 @@ class Translations$settings$en {
 
 	/// en: 'Group sidebar libraries under each media server.'
 	String get groupLibrariesByServerDescription => 'Group sidebar libraries under each media server.';
+
+	/// en: 'Collapse Server Libraries by Default'
+	String get collapseServerLibrariesByDefault => 'Collapse Server Libraries by Default';
+
+	/// en: 'Start with library lists collapsed under each server in the sidebar.'
+	String get collapseServerLibrariesByDefaultDescription => 'Start with library lists collapsed under each server in the sidebar.';
+
+	/// en: 'Show Hidden Libraries in Sidebar'
+	String get showHiddenLibrariesInSidebar => 'Show Hidden Libraries in Sidebar';
+
+	/// en: 'Display the collapsible 'Hidden' section under libraries in the sidebar.'
+	String get showHiddenLibrariesInSidebarDescription => 'Display the collapsible \'Hidden\' section under libraries in the sidebar.';
 
 	/// en: 'Always Keep Sidebar Open'
 	String get alwaysKeepSidebarOpen => 'Always Keep Sidebar Open';
@@ -3136,8 +3155,17 @@ class Translations$connections$en {
 	/// en: 'Session expired for ${name}'
 	String sessionExpiredOne({required Object name}) => 'Session expired for ${name}';
 
-	/// en: 'Session expired for ${count} servers'
-	String sessionExpiredMany({required Object count}) => 'Session expired for ${count} servers';
+	/// en: 'Session expired for ${names}'
+	String sessionExpiredNamedMany({required Object names}) => 'Session expired for ${names}';
+
+	/// en: 'Session expired'
+	String get sessionExpired => 'Session expired';
+
+	/// en: 'Expired Server Sessions'
+	String get expiredSessionsTitle => 'Expired Server Sessions';
+
+	/// en: 'The following servers require you to sign in again to restore access:'
+	String get expiredSessionsSubtitle => 'The following servers require you to sign in again to restore access:';
 
 	/// en: '${name} refused access for this account'
 	String accessDeniedOne({required Object name}) => '${name} refused access for this account';
@@ -4239,6 +4267,24 @@ class Translations$playlists$en {
 	/// en: 'Playlist'
 	String get playlist => 'Playlist';
 
+	/// en: 'Custom Playlist'
+	String get customPlaylist => 'Custom Playlist';
+
+	/// en: 'Custom Playlists'
+	String get customPlaylists => 'Custom Playlists';
+
+	/// en: 'Create Custom Playlist'
+	String get createCustomPlaylist => 'Create Custom Playlist';
+
+	/// en: 'Server Playlists'
+	String get serverPlaylists => 'Server Playlists';
+
+	/// en: 'Create Server Playlist'
+	String get createServerPlaylist => 'Create Server Playlist';
+
+	/// en: 'Custom'
+	String get customBadge => 'Custom';
+
 	/// en: 'No playlists found'
 	String get noPlaylists => 'No playlists found';
 
@@ -4310,6 +4356,15 @@ class Translations$playlists$en {
 
 	/// en: 'Failed to remove from playlist'
 	String get errorRemoving => 'Failed to remove from playlist';
+
+	/// en: 'Rename Playlist'
+	String get rename => 'Rename Playlist';
+
+	/// en: 'Playlist renamed'
+	String get renamed => 'Playlist renamed';
+
+	/// en: 'Failed to rename playlist'
+	String get errorRenaming => 'Failed to rename playlist';
 }
 
 // Path: music
@@ -5117,6 +5172,150 @@ class Translations$companionRemote$en {
 
 	/// en: 'The connection closed before authentication'
 	String get closedBeforeAuth => 'The connection closed before authentication';
+}
+
+// Path: deviceTransfer
+class Translations$deviceTransfer$en {
+	Translations$deviceTransfer$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Nearby Device Transfer (Wi-Fi)'
+	String get title => 'Nearby Device Transfer (Wi-Fi)';
+
+	/// en: 'Quick Setup from Another Device'
+	String get quickSetup => 'Quick Setup from Another Device';
+
+	/// en: 'Send Setup to Nearby Device'
+	String get sendSetupToNearbyDevice => 'Send Setup to Nearby Device';
+
+	/// en: 'Clone your servers & settings to a TV or phone nearby'
+	String get sendSetupToNearbyDeviceDescription => 'Clone your servers & settings to a TV or phone nearby';
+
+	/// en: 'Receive Setup on this Device'
+	String get receiveSetupOnThisDevice => 'Receive Setup on this Device';
+
+	/// en: 'Display QR code & PIN to receive setup from another device'
+	String get receiveSetupOnThisDeviceDescription => 'Display QR code & PIN to receive setup from another device';
+
+	/// en: 'Receive Setup from Device'
+	String get receiveTitle => 'Receive Setup from Device';
+
+	/// en: 'Scan with your phone or select "Send Setup" in Plezy on your other device:'
+	String get receiveInstructions => 'Scan with your phone or select "Send Setup" in Plezy on your other device:';
+
+	/// en: 'PIN CODE'
+	String get pinCode => 'PIN CODE';
+
+	/// en: 'Waiting for incoming setup...'
+	String get waitingForIncoming => 'Waiting for incoming setup...';
+
+	/// en: 'Applying received servers and settings...'
+	String get applyingReceivedSetup => 'Applying received servers and settings...';
+
+	/// en: 'Setup Transferred!'
+	String get setupTransferredTitle => 'Setup Transferred!';
+
+	/// en: 'Transferred ${summary}.'
+	String transferredSummary({required Object summary}) => 'Transferred ${summary}.';
+
+	/// en: 'Setup applied successfully'
+	String get setupAppliedSuccess => 'Setup applied successfully';
+
+	/// en: 'Failed to start receiver on local network: ${error}'
+	String receiveError({required Object error}) => 'Failed to start receiver on local network: ${error}';
+
+	/// en: 'Failed to apply setup: ${error}'
+	String applyError({required Object error}) => 'Failed to apply setup: ${error}';
+
+	/// en: 'An error occurred during transfer.'
+	String get generalError => 'An error occurred during transfer.';
+
+	/// en: 'Send Setup to Device'
+	String get sendTitle => 'Send Setup to Device';
+
+	/// en: 'Target Device:'
+	String get targetDevice => 'Target Device:';
+
+	/// en: 'Ready on local Wi-Fi · ${ip}'
+	String readyOnWifi({required Object ip}) => 'Ready on local Wi-Fi · ${ip}';
+
+	/// en: 'Scanning Wi-Fi for nearby devices...'
+	String get scanningNearbyDevices => 'Scanning Wi-Fi for nearby devices...';
+
+	/// en: 'Can't find device? Enter IP manually'
+	String get cantFindDevice => 'Can\'t find device? Enter IP manually';
+
+	/// en: 'Hide manual address'
+	String get hideManualAddress => 'Hide manual address';
+
+	/// en: 'Target IP Address'
+	String get targetIp => 'Target IP Address';
+
+	/// en: 'e.g. 192.168.1.50'
+	String get targetIpHint => 'e.g. 192.168.1.50';
+
+	/// en: 'Port'
+	String get port => 'Port';
+
+	/// en: '54321'
+	String get portHint => '54321';
+
+	/// en: '6-Digit PIN shown on target screen'
+	String get pinLabel => '6-Digit PIN shown on target screen';
+
+	/// en: '6-Digit PIN on ${device}'
+	String pinLabelDevice({required Object device}) => '6-Digit PIN on ${device}';
+
+	/// en: 'e.g. 482915'
+	String get pinHint => 'e.g. 482915';
+
+	/// en: 'Include in Transfer:'
+	String get includeInTransfer => 'Include in Transfer:';
+
+	/// en: 'App & Player Settings'
+	String get appAndPlayerSettings => 'App & Player Settings';
+
+	/// en: 'Theme, subtitles, audio passthrough, layout'
+	String get appAndPlayerSettingsDescription => 'Theme, subtitles, audio passthrough, layout';
+
+	/// en: 'Server Accounts & Logins'
+	String get serverAccountsAndLogins => 'Server Accounts & Logins';
+
+	/// en: 'Plex & Jellyfin servers and credentials'
+	String get serverAccountsAndLoginsDescription => 'Plex & Jellyfin servers and credentials';
+
+	/// en: 'Please select a target device or enter its IP address.'
+	String get validationSelectTarget => 'Please select a target device or enter its IP address.';
+
+	/// en: 'Please enter a valid port number.'
+	String get validationValidPort => 'Please enter a valid port number.';
+
+	/// en: 'Please enter the 6-digit PIN shown on the target screen.'
+	String get validationEnterPin => 'Please enter the 6-digit PIN shown on the target screen.';
+
+	/// en: 'Please select at least one item to transfer.'
+	String get validationSelectItems => 'Please select at least one item to transfer.';
+
+	/// en: 'Send to ${device}'
+	String sendToDevice({required Object device}) => 'Send to ${device}';
+
+	/// en: 'Send Setup'
+	String get sendSetup => 'Send Setup';
+
+	/// en: 'Setup delivered to ${device} successfully!'
+	String setupDeliveredSuccess({required Object device}) => 'Setup delivered to ${device} successfully!';
+
+	/// en: '${count} servers'
+	String serversCount({required Object count}) => '${count} servers';
+
+	/// en: '${count} custom playlists'
+	String playlistsCount({required Object count}) => '${count} custom playlists';
+
+	/// en: '${count} settings'
+	String settingsCount({required Object count}) => '${count} settings';
 }
 
 // Path: videoSettings
@@ -8208,6 +8407,8 @@ extension on Translations {
 			'common.episodeNumberTitle' => ({required Object number, required Object title}) => 'Episode ${number} - ${title}',
 			'common.chapterNumber' => ({required Object number}) => 'Chapter ${number}',
 			'common.reconnect' => 'Reconnect',
+			'common.offline' => 'Offline',
+			'common.online' => 'Online',
 			'common.viewAll' => 'View All',
 			'common.checkingNetwork' => 'Checking network...',
 			'common.loadingServers' => 'Loading servers...',
@@ -8334,6 +8535,10 @@ extension on Translations {
 			'settings.showServerNameOnHubsDescription' => 'Always show server names in hub titles.',
 			'settings.groupLibrariesByServer' => 'Group Libraries by Server',
 			'settings.groupLibrariesByServerDescription' => 'Group sidebar libraries under each media server.',
+			'settings.collapseServerLibrariesByDefault' => 'Collapse Server Libraries by Default',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Start with library lists collapsed under each server in the sidebar.',
+			'settings.showHiddenLibrariesInSidebar' => 'Show Hidden Libraries in Sidebar',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Display the collapsible \'Hidden\' section under libraries in the sidebar.',
 			'settings.alwaysKeepSidebarOpen' => 'Always Keep Sidebar Open',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidebar stays expanded and content area adjusts to fit',
 			'settings.showUnwatchedCount' => 'Show Unwatched Count',
@@ -8628,14 +8833,14 @@ extension on Translations {
 			'themeEditor.startFrom' => 'Start from',
 			'themeEditor.startFromDescription' => 'Copy all colors from another theme',
 			'themeEditor.colors' => 'Colors',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.preview' => 'Preview',
 			'themeEditor.slots.bg' => 'Background',
 			'themeEditor.slots.surface' => 'Surface',
 			'themeEditor.slots.outline' => 'Outline',
 			'themeEditor.slots.text' => 'Text',
 			'themeEditor.slots.textMuted' => 'Secondary text',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Opacity',
 			'themeEditor.hexHint' => '#RRGGBB or #AARRGGBB',
@@ -9142,14 +9347,14 @@ extension on Translations {
 			'profiles.incorrectPin' => 'Incorrect PIN.',
 			'profiles.incorrectPinTryAgain' => 'Incorrect PIN. Please try again.',
 			'profiles.sourceProfileMissingParentAccount' => 'Source profile is missing its parent account.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.failedToLoadHomeUsers' => 'Could not load your Plex Home users. Check your connection and try again.',
 			'profiles.failedToVerifyPin' => 'Failed to verify PIN.',
 			'profiles.newProfile' => 'New profile',
 			'profiles.profileNameHint' => 'e.g. Guests, Kids, Family Room',
 			'profiles.pinProtectionOptional' => 'PIN protection (optional)',
 			'profiles.pinExplain' => '4-digit PIN required to switch profiles.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.continueButton' => 'Continue',
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'profiles.tokenIdentityMismatch' => 'The Plex profile token resolved to an unexpected server',
@@ -9158,7 +9363,10 @@ extension on Translations {
 			'connections.addConnectionSubtitleNoProfile' => 'Sign in with Plex or connect a Jellyfin or Emby server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: Plex, Jellyfin, Emby, or another profile connection',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Session expired for ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Session expired for ${count} servers',
+			'connections.sessionExpiredNamedMany' => ({required Object names}) => 'Session expired for ${names}',
+			'connections.sessionExpired' => 'Session expired',
+			'connections.expiredSessionsTitle' => 'Expired Server Sessions',
+			'connections.expiredSessionsSubtitle' => 'The following servers require you to sign in again to restore access:',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} refused access for this account',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servers refused access for this account',
 			'connections.signInAgain' => 'Sign in again',
@@ -9653,6 +9861,8 @@ extension on Translations {
 			'liveTv.recordNotAvailable' => 'Recording not available for this program',
 			'liveTv.recordingCancelled' => 'Recording canceled',
 			'liveTv.recordingRuleDeleted' => 'Recording rule deleted',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.processRecordingRules' => 'Re-evaluate rules',
 			'liveTv.recordingInProgress' => 'Recording now',
 			'liveTv.recordingsCount' => ({required Object count}) => '${count} scheduled',
@@ -9662,8 +9872,6 @@ extension on Translations {
 			'liveTv.guideReloadRequested' => 'Guide refresh requested',
 			'liveTv.guideReloadFailed' => 'Couldn\'t refresh the guide',
 			'liveTv.rulesProcessRequested' => 'Rule re-evaluation requested',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.rulesProcessFailed' => 'Couldn\'t re-evaluate recording rules',
 			'liveTv.recordShow' => 'Record show',
 			'liveTv.recordSettings.startEarly' => 'Start early (seconds)',
@@ -9703,6 +9911,12 @@ extension on Translations {
 			'collections.searchCollections' => 'Search collections...',
 			'playlists.title' => 'Playlists',
 			'playlists.playlist' => 'Playlist',
+			'playlists.customPlaylist' => 'Custom Playlist',
+			'playlists.customPlaylists' => 'Custom Playlists',
+			'playlists.createCustomPlaylist' => 'Create Custom Playlist',
+			'playlists.serverPlaylists' => 'Server Playlists',
+			'playlists.createServerPlaylist' => 'Create Server Playlist',
+			'playlists.customBadge' => 'Custom',
 			'playlists.noPlaylists' => 'No playlists found',
 			'playlists.create' => 'Create Playlist',
 			'playlists.playlistName' => 'Playlist Name',
@@ -9727,6 +9941,9 @@ extension on Translations {
 			'playlists.errorAdding' => 'Failed to add to playlist',
 			'playlists.errorReordering' => 'Failed to reorder playlist item',
 			'playlists.errorRemoving' => 'Failed to remove from playlist',
+			'playlists.rename' => 'Rename Playlist',
+			'playlists.renamed' => 'Playlist renamed',
+			'playlists.errorRenaming' => 'Failed to rename playlist',
 			'music.goToAlbum' => 'Go to album',
 			'music.goToArtist' => 'Go to artist',
 			'music.instantMix' => 'Instant Mix',
@@ -10111,8 +10328,55 @@ extension on Translations {
 			'companionRemote.errors.connectionLostAfterAttempts' => ({required Object attempts}) => 'Connection lost after ${attempts} attempts',
 			'companionRemote.errors.connectionLost' => 'Connection lost',
 			'companionRemote.closedBeforeAuth' => 'The connection closed before authentication',
+			'deviceTransfer.title' => 'Nearby Device Transfer (Wi-Fi)',
+			'deviceTransfer.quickSetup' => 'Quick Setup from Another Device',
+			'deviceTransfer.sendSetupToNearbyDevice' => 'Send Setup to Nearby Device',
+			'deviceTransfer.sendSetupToNearbyDeviceDescription' => 'Clone your servers & settings to a TV or phone nearby',
+			'deviceTransfer.receiveSetupOnThisDevice' => 'Receive Setup on this Device',
+			'deviceTransfer.receiveSetupOnThisDeviceDescription' => 'Display QR code & PIN to receive setup from another device',
+			'deviceTransfer.receiveTitle' => 'Receive Setup from Device',
+			'deviceTransfer.receiveInstructions' => 'Scan with your phone or select "Send Setup" in Plezy on your other device:',
+			'deviceTransfer.pinCode' => 'PIN CODE',
+			'deviceTransfer.waitingForIncoming' => 'Waiting for incoming setup...',
+			'deviceTransfer.applyingReceivedSetup' => 'Applying received servers and settings...',
+			'deviceTransfer.setupTransferredTitle' => 'Setup Transferred!',
+			'deviceTransfer.transferredSummary' => ({required Object summary}) => 'Transferred ${summary}.',
+			'deviceTransfer.setupAppliedSuccess' => 'Setup applied successfully',
+			'deviceTransfer.receiveError' => ({required Object error}) => 'Failed to start receiver on local network: ${error}',
+			'deviceTransfer.applyError' => ({required Object error}) => 'Failed to apply setup: ${error}',
+			'deviceTransfer.generalError' => 'An error occurred during transfer.',
+			'deviceTransfer.sendTitle' => 'Send Setup to Device',
+			'deviceTransfer.targetDevice' => 'Target Device:',
+			'deviceTransfer.readyOnWifi' => ({required Object ip}) => 'Ready on local Wi-Fi · ${ip}',
+			'deviceTransfer.scanningNearbyDevices' => 'Scanning Wi-Fi for nearby devices...',
+			'deviceTransfer.cantFindDevice' => 'Can\'t find device? Enter IP manually',
+			'deviceTransfer.hideManualAddress' => 'Hide manual address',
+			'deviceTransfer.targetIp' => 'Target IP Address',
+			'deviceTransfer.targetIpHint' => 'e.g. 192.168.1.50',
+			'deviceTransfer.port' => 'Port',
+			'deviceTransfer.portHint' => '54321',
+			'deviceTransfer.pinLabel' => '6-Digit PIN shown on target screen',
+			'deviceTransfer.pinLabelDevice' => ({required Object device}) => '6-Digit PIN on ${device}',
+			'deviceTransfer.pinHint' => 'e.g. 482915',
+			'deviceTransfer.includeInTransfer' => 'Include in Transfer:',
+			'deviceTransfer.appAndPlayerSettings' => 'App & Player Settings',
+			'deviceTransfer.appAndPlayerSettingsDescription' => 'Theme, subtitles, audio passthrough, layout',
+			'deviceTransfer.serverAccountsAndLogins' => 'Server Accounts & Logins',
+			'deviceTransfer.serverAccountsAndLoginsDescription' => 'Plex & Jellyfin servers and credentials',
+			'deviceTransfer.validationSelectTarget' => 'Please select a target device or enter its IP address.',
+			'deviceTransfer.validationValidPort' => 'Please enter a valid port number.',
+			'deviceTransfer.validationEnterPin' => 'Please enter the 6-digit PIN shown on the target screen.',
+			'deviceTransfer.validationSelectItems' => 'Please select at least one item to transfer.',
+			'deviceTransfer.sendToDevice' => ({required Object device}) => 'Send to ${device}',
+			'deviceTransfer.sendSetup' => 'Send Setup',
+			'deviceTransfer.setupDeliveredSuccess' => ({required Object device}) => 'Setup delivered to ${device} successfully!',
+			'deviceTransfer.serversCount' => ({required Object count}) => '${count} servers',
+			'deviceTransfer.playlistsCount' => ({required Object count}) => '${count} custom playlists',
+			'deviceTransfer.settingsCount' => ({required Object count}) => '${count} settings',
 			'videoSettings.playbackSpeed' => 'Playback Speed',
 			'videoSettings.normalSpeed' => 'Normal',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sleepTimerActive' => ({required Object duration}) => 'Active (${duration})',
 			'videoSettings.zoom' => 'Zoom',
 			'videoSettings.sleepTimer' => 'Sleep Timer',
@@ -10176,8 +10440,6 @@ extension on Translations {
 			'performanceOverlay.cacheLimit' => 'Cache Limit',
 			'performanceOverlay.speed' => 'Speed',
 			'performanceOverlay.player' => 'Player',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.playMethod' => 'Play Method',
 			'performanceOverlay.memory' => 'Memory',
 			'performanceOverlay.uiFps' => 'UI FPS',

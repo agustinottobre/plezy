@@ -327,6 +327,10 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Vis alltid servernavn i hubtitler.';
 	@override String get groupLibrariesByServer => 'Grupper biblioteker etter server';
 	@override String get groupLibrariesByServerDescription => 'Grupper sidepanelbiblioteker under hver medieserver.';
+	@override String get collapseServerLibrariesByDefault => 'Skjul serverbiblioteker som standard';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Start med bibliotekslistene skjult under hver server i sidepanelet.';
+	@override String get showHiddenLibrariesInSidebar => 'Vis skjulte biblioteker i sidepanelet';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Vis den sammenleggbare delen \'Skjulte\' under biblioteker i sidepanelet.';
 	@override String get alwaysKeepSidebarOpen => 'Hold sidefeltet alltid åpent';
 	@override String get alwaysKeepSidebarOpenDescription => 'Sidefeltet forblir utvidet og innholdsområdet tilpasser seg';
 	@override String get showUnwatchedCount => 'Vis antall usette';
@@ -1257,7 +1261,6 @@ class _Translations$connections$nb extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Logg inn med Plex eller koble til en Jellyfin- eller Emby-server';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Legg til for ${displayName}: Plex, Jellyfin, Emby eller en annen profiltilkobling';
 	@override String sessionExpiredOne({required Object name}) => 'Økten er utløpt for ${name}';
-	@override String sessionExpiredMany({required Object count}) => 'Økten er utløpt for ${count} servere';
 	@override String accessDeniedOne({required Object name}) => '${name} nektet tilgang for denne kontoen';
 	@override String accessDeniedMany({required Object count}) => '${count} servere nektet tilgang for denne kontoen';
 	@override String get signInAgain => 'Logg inn igjen';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$nb extends Translations$playlists$en {
 	@override String get errorAdding => 'Kunne ikke legge til i spilleliste';
 	@override String get errorReordering => 'Kunne ikke omorganisere spillelisteelement';
 	@override String get errorRemoving => 'Kunne ikke fjerne fra spilleliste';
+	@override String get rename => 'Gi nytt navn til spilleliste';
+	@override String get renamed => 'Spilleliste har fått nytt navn';
+	@override String get errorRenaming => 'Kunne ikke gi nytt navn til spilleliste';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsNb {
 			'settings.showServerNameOnHubsDescription' => 'Vis alltid servernavn i hubtitler.',
 			'settings.groupLibrariesByServer' => 'Grupper biblioteker etter server',
 			'settings.groupLibrariesByServerDescription' => 'Grupper sidepanelbiblioteker under hver medieserver.',
+			'settings.collapseServerLibrariesByDefault' => 'Skjul serverbiblioteker som standard',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Start med bibliotekslistene skjult under hver server i sidepanelet.',
+			'settings.showHiddenLibrariesInSidebar' => 'Vis skjulte biblioteker i sidepanelet',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Vis den sammenleggbare delen \'Skjulte\' under biblioteker i sidepanelet.',
 			'settings.alwaysKeepSidebarOpen' => 'Hold sidefeltet alltid åpent',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidefeltet forblir utvidet og innholdsområdet tilpasser seg',
 			'settings.showUnwatchedCount' => 'Vis antall usette',
@@ -3906,12 +3916,12 @@ extension on TranslationsNb {
 			'themeEditor.colors' => 'Farger',
 			'themeEditor.preview' => 'Forhåndsvisning',
 			'themeEditor.slots.bg' => 'Bakgrunn',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Overflate',
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Sekundærtekst',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Aksent',
 			'themeEditor.opacity' => 'Opasitet',
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsNb {
 			'profiles.profileNameHint' => 'f.eks. Gjester, Barn, Familierom',
 			'profiles.pinProtectionOptional' => 'PIN-beskyttelse (valgfri)',
 			'profiles.pinExplain' => '4-sifret PIN kreves for å bytte profiler.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Fortsett',
 			'profiles.pinsDontMatch' => 'PIN-ene samsvarer ikke',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet ble knyttet til en uventet server',
 			'connections.sectionTitle' => 'Tilkoblinger',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Legg til tilkobling',
 			'connections.addConnectionSubtitleNoProfile' => 'Logg inn med Plex eller koble til en Jellyfin- eller Emby-server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Legg til for ${displayName}: Plex, Jellyfin, Emby eller en annen profiltilkobling',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Økten er utløpt for ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Økten er utløpt for ${count} servere',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} nektet tilgang for denne kontoen',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servere nektet tilgang for denne kontoen',
 			'connections.signInAgain' => 'Logg inn igjen',
@@ -4935,11 +4944,11 @@ extension on TranslationsNb {
 			'liveTv.recordSettings.endLate' => 'Slutt senere (sekunder)',
 			'liveTv.recordSettings.newOnly' => 'Bare nye episoder',
 			'liveTv.recordSettings.anyChannel' => 'Ta opp på alle kanaler',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Ta opp når som helst',
 			'liveTv.recordSettings.skipInLibrary' => 'Hopp over episoder som allerede finnes i biblioteket',
 			'liveTv.recordSettings.keepUpTo' => 'Episoder som skal beholdes',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 beholder alle episoder',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Starter om ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} kl. ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsNb {
 			'playlists.errorAdding' => 'Kunne ikke legge til i spilleliste',
 			'playlists.errorReordering' => 'Kunne ikke omorganisere spillelisteelement',
 			'playlists.errorRemoving' => 'Kunne ikke fjerne fra spilleliste',
+			'playlists.rename' => 'Gi nytt navn til spilleliste',
+			'playlists.renamed' => 'Spilleliste har fått nytt navn',
+			'playlists.errorRenaming' => 'Kunne ikke gi nytt navn til spilleliste',
 			'music.goToAlbum' => 'Gå til album',
 			'music.goToArtist' => 'Gå til artist',
 			'music.instantMix' => 'Direktemiks',
@@ -5446,14 +5458,14 @@ extension on TranslationsNb {
 			'performanceOverlay.memory' => 'Minne',
 			'performanceOverlay.uiFps' => 'UI FPS',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android-maskinvare',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA-maskinvare',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm-maskinvare',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek-maskinvare',
 			'performanceOverlay.decoderExynosHw' => 'Exynos-maskinvare',
 			'performanceOverlay.decoderSoftware' => 'Programvare',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Maskinvare',
 			'performanceOverlay.tunnelingActive' => 'Aktiv',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislyktes)',

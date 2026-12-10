@@ -327,6 +327,10 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Mindig jelenjen meg a szerver neve a blokkok címében.';
 	@override String get groupLibrariesByServer => 'Könyvtárak csoportosítása szerver szerint';
 	@override String get groupLibrariesByServerDescription => 'Az oldalsáv könyvtárainak csoportosítása a médiaszerverek alatt.';
+	@override String get collapseServerLibrariesByDefault => 'Szerverkönyvtárak összecsukása alapértelmezés szerint';
+	@override String get collapseServerLibrariesByDefaultDescription => 'A könyvtárlisták összecsukott állapotban indítása az oldalsávban az egyes szerverek alatt.';
+	@override String get showHiddenLibrariesInSidebar => 'Rejtett könyvtárak megjelenítése az oldalsávban';
+	@override String get showHiddenLibrariesInSidebarDescription => 'A könyvtárak alatti összecsukható \'Rejtett\' szakasz megjelenítése az oldalsávban.';
 	@override String get alwaysKeepSidebarOpen => 'Oldalsáv mindig nyitva';
 	@override String get alwaysKeepSidebarOpenDescription => 'Az oldalsáv kibontva marad, a tartalom területe igazodik hozzá';
 	@override String get showUnwatchedCount => 'Nem látott elemek számának megjelenítése';
@@ -1257,7 +1261,6 @@ class _Translations$connections$hu extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Hozzáadás a következőhöz (${displayName}): Plex, Jellyfin, Emby vagy más profilkapcsolat';
 	@override String sessionExpiredOne({required Object name}) => 'A(z) ${name} munkamenete lejárt';
-	@override String sessionExpiredMany({required Object count}) => '${count} szerver munkamenete lejárt';
 	@override String accessDeniedOne({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól';
 	@override String accessDeniedMany({required Object count}) => '${count} szerver megtagadta a hozzáférést ettől a fióktól';
 	@override String get signInAgain => 'Bejelentkezés újra';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$hu extends Translations$playlists$en {
 	@override String get errorAdding => 'Nem sikerült a lejátszási listához adni';
 	@override String get errorReordering => 'Nem sikerült átrendezni a lejátszási lista elemét';
 	@override String get errorRemoving => 'Nem sikerült az eltávolítás a lejátszási listáról';
+	@override String get rename => 'Lejátszási lista átnevezése';
+	@override String get renamed => 'Lejátszási lista átnevezve';
+	@override String get errorRenaming => 'Nem sikerült átnevezni a lejátszási listát';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsHu {
 			'settings.showServerNameOnHubsDescription' => 'Mindig jelenjen meg a szerver neve a blokkok címében.',
 			'settings.groupLibrariesByServer' => 'Könyvtárak csoportosítása szerver szerint',
 			'settings.groupLibrariesByServerDescription' => 'Az oldalsáv könyvtárainak csoportosítása a médiaszerverek alatt.',
+			'settings.collapseServerLibrariesByDefault' => 'Szerverkönyvtárak összecsukása alapértelmezés szerint',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'A könyvtárlisták összecsukott állapotban indítása az oldalsávban az egyes szerverek alatt.',
+			'settings.showHiddenLibrariesInSidebar' => 'Rejtett könyvtárak megjelenítése az oldalsávban',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'A könyvtárak alatti összecsukható \'Rejtett\' szakasz megjelenítése az oldalsávban.',
 			'settings.alwaysKeepSidebarOpen' => 'Oldalsáv mindig nyitva',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Az oldalsáv kibontva marad, a tartalom területe igazodik hozzá',
 			'settings.showUnwatchedCount' => 'Nem látott elemek számának megjelenítése',
@@ -3906,12 +3916,12 @@ extension on TranslationsHu {
 			'themeEditor.colors' => 'Színek',
 			'themeEditor.preview' => 'Előnézet',
 			'themeEditor.slots.bg' => 'Háttér',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Felület',
 			'themeEditor.slots.outline' => 'Körvonal',
 			'themeEditor.slots.text' => 'Szöveg',
 			'themeEditor.slots.textMuted' => 'Másodlagos szöveg',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Kiemelőszín',
 			'themeEditor.opacity' => 'Átlátszatlanság',
 			'themeEditor.hexHint' => '#RRGGBB vagy #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsHu {
 			'profiles.profileNameHint' => 'pl. Vendégek, Gyerekek, Nappali',
 			'profiles.pinProtectionOptional' => 'PIN-védelem (opcionális)',
 			'profiles.pinExplain' => '4 jegyű PIN-kód szükséges a profilváltáshoz.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Folytatás',
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
 			'connections.sectionTitle' => 'Kapcsolatok',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Hozzáadás a következőhöz (${displayName}): Plex, Jellyfin, Emby vagy más profilkapcsolat',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'A(z) ${name} munkamenete lejárt',
-			'connections.sessionExpiredMany' => ({required Object count}) => '${count} szerver munkamenete lejárt',
 			'connections.accessDeniedOne' => ({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} szerver megtagadta a hozzáférést ettől a fióktól',
 			'connections.signInAgain' => 'Bejelentkezés újra',
@@ -4935,11 +4944,11 @@ extension on TranslationsHu {
 			'liveTv.recordSettings.endLate' => 'Későbbi befejezés (másodperc)',
 			'liveTv.recordSettings.newOnly' => 'Csak új epizódok',
 			'liveTv.recordSettings.anyChannel' => 'Felvétel bármelyik csatornáról',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Felvétel bármikor',
 			'liveTv.recordSettings.skipInLibrary' => 'A könyvtárban már meglévő epizódok kihagyása',
 			'liveTv.recordSettings.keepUpTo' => 'Megtartandó epizódok',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => 'A 0 minden epizódot megtart',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} perc múlva kezdődik',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsHu {
 			'playlists.errorAdding' => 'Nem sikerült a lejátszási listához adni',
 			'playlists.errorReordering' => 'Nem sikerült átrendezni a lejátszási lista elemét',
 			'playlists.errorRemoving' => 'Nem sikerült az eltávolítás a lejátszási listáról',
+			'playlists.rename' => 'Lejátszási lista átnevezése',
+			'playlists.renamed' => 'Lejátszási lista átnevezve',
+			'playlists.errorRenaming' => 'Nem sikerült átnevezni a lejátszási listát',
 			'music.goToAlbum' => 'Ugrás az albumhoz',
 			'music.goToArtist' => 'Ugrás az előadóhoz',
 			'music.instantMix' => 'Azonnali keverés',
@@ -5446,14 +5458,14 @@ extension on TranslationsHu {
 			'performanceOverlay.memory' => 'Memória',
 			'performanceOverlay.uiFps' => 'Felület-FPS',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Szoftveres',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardveres',
 			'performanceOverlay.tunnelingActive' => 'Aktív',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} sikertelen)',

@@ -19,8 +19,13 @@ class UdpBroadcastSocketSet {
     }
   }
 
+  /// Send [data] from this socket set. A socket bound to a wildcard address
+  /// (the fallback when no concrete interface was available) has no route to
+  /// send from, and the send is asynchronous, so the failure never surfaces
+  /// at the call site. Skip those instead of logging once per beacon.
   void send(List<int> data, InternetAddress address, int port) {
     for (final socket in _sockets) {
+      if (socket.address.address == InternetAddress.anyIPv4.address) continue;
       try {
         socket.send(data, address, port);
       } catch (e, st) {

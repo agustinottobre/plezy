@@ -327,6 +327,10 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Mostra sempre i nomi dei server nei titoli delle sezioni.';
 	@override String get groupLibrariesByServer => 'Raggruppa le librerie per server';
 	@override String get groupLibrariesByServerDescription => 'Raggruppa le librerie della barra laterale sotto ciascun server multimediale.';
+	@override String get collapseServerLibrariesByDefault => 'Comprimi librerie del server come predefinito';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Inizia con gli elenchi delle librerie compressi sotto ciascun server nella barra laterale.';
+	@override String get showHiddenLibrariesInSidebar => 'Mostra librerie nascoste nella barra laterale';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Visualizza la sezione comprimibile \'Nascoste\' sotto le librerie nella barra laterale.';
 	@override String get alwaysKeepSidebarOpen => 'Mantieni sempre aperta la barra laterale';
 	@override String get alwaysKeepSidebarOpenDescription => 'La barra laterale rimane espansa e l\'area del contenuto si adatta';
 	@override String get showUnwatchedCount => 'Mostra il numero di episodi non visti';
@@ -1257,7 +1261,6 @@ class _Translations$connections$it extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Accedi con Plex o collega un server Jellyfin o Emby';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Aggiungi a ${displayName}: Plex, Jellyfin, Emby o la connessione di un altro profilo';
 	@override String sessionExpiredOne({required Object name}) => 'Sessione scaduta per ${name}';
-	@override String sessionExpiredMany({required Object count}) => 'Sessione scaduta per ${count} server';
 	@override String accessDeniedOne({required Object name}) => '${name} ha negato l\'accesso a questo account';
 	@override String accessDeniedMany({required Object count}) => '${count} server hanno negato l\'accesso a questo account';
 	@override String get signInAgain => 'Accedi di nuovo';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$it extends Translations$playlists$en {
 	@override String get errorAdding => 'Impossibile aggiungere l\'elemento alla playlist';
 	@override String get errorReordering => 'Impossibile riordinare l\'elemento della playlist';
 	@override String get errorRemoving => 'Impossibile rimuovere l\'elemento dalla playlist';
+	@override String get rename => 'Rinomina playlist';
+	@override String get renamed => 'Playlist rinominata';
+	@override String get errorRenaming => 'Impossibile rinominare la playlist';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsIt {
 			'settings.showServerNameOnHubsDescription' => 'Mostra sempre i nomi dei server nei titoli delle sezioni.',
 			'settings.groupLibrariesByServer' => 'Raggruppa le librerie per server',
 			'settings.groupLibrariesByServerDescription' => 'Raggruppa le librerie della barra laterale sotto ciascun server multimediale.',
+			'settings.collapseServerLibrariesByDefault' => 'Comprimi librerie del server come predefinito',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Inizia con gli elenchi delle librerie compressi sotto ciascun server nella barra laterale.',
+			'settings.showHiddenLibrariesInSidebar' => 'Mostra librerie nascoste nella barra laterale',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Visualizza la sezione comprimibile \'Nascoste\' sotto le librerie nella barra laterale.',
 			'settings.alwaysKeepSidebarOpen' => 'Mantieni sempre aperta la barra laterale',
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barra laterale rimane espansa e l\'area del contenuto si adatta',
 			'settings.showUnwatchedCount' => 'Mostra il numero di episodi non visti',
@@ -3906,12 +3916,12 @@ extension on TranslationsIt {
 			'themeEditor.colors' => 'Colori',
 			'themeEditor.preview' => 'Anteprima',
 			'themeEditor.slots.bg' => 'Sfondo',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Superficie',
 			'themeEditor.slots.outline' => 'Contorno',
 			'themeEditor.slots.text' => 'Testo',
 			'themeEditor.slots.textMuted' => 'Testo secondario',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Accento',
 			'themeEditor.opacity' => 'Opacità',
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsIt {
 			'profiles.profileNameHint' => 'es. Ospiti, Bambini, Soggiorno',
 			'profiles.pinProtectionOptional' => 'Protezione PIN (opzionale)',
 			'profiles.pinExplain' => 'PIN a 4 cifre richiesto per cambiare profilo.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Continua',
 			'profiles.pinsDontMatch' => 'I PIN non corrispondono',
 			'profiles.tokenIdentityMismatch' => 'Il token del profilo Plex è stato associato a un server imprevisto',
 			'connections.sectionTitle' => 'Connessioni',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Aggiungi connessione',
 			'connections.addConnectionSubtitleNoProfile' => 'Accedi con Plex o collega un server Jellyfin o Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Aggiungi a ${displayName}: Plex, Jellyfin, Emby o la connessione di un altro profilo',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessione scaduta per ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessione scaduta per ${count} server',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} ha negato l\'accesso a questo account',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server hanno negato l\'accesso a questo account',
 			'connections.signInAgain' => 'Accedi di nuovo',
@@ -4935,11 +4944,11 @@ extension on TranslationsIt {
 			'liveTv.recordSettings.endLate' => 'Termina in ritardo (secondi)',
 			'liveTv.recordSettings.newOnly' => 'Solo nuovi episodi',
 			'liveTv.recordSettings.anyChannel' => 'Registra su qualsiasi canale',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Registra a qualsiasi ora',
 			'liveTv.recordSettings.skipInLibrary' => 'Salta gli episodi già presenti nella libreria',
 			'liveTv.recordSettings.keepUpTo' => 'Episodi da conservare',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 conserva tutti gli episodi',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Inizia tra ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} alle ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsIt {
 			'playlists.errorAdding' => 'Impossibile aggiungere l\'elemento alla playlist',
 			'playlists.errorReordering' => 'Impossibile riordinare l\'elemento della playlist',
 			'playlists.errorRemoving' => 'Impossibile rimuovere l\'elemento dalla playlist',
+			'playlists.rename' => 'Rinomina playlist',
+			'playlists.renamed' => 'Playlist rinominata',
+			'playlists.errorRenaming' => 'Impossibile rinominare la playlist',
 			'music.goToAlbum' => 'Vai all\'album',
 			'music.goToArtist' => 'Vai all\'artista',
 			'music.instantMix' => 'Mix istantaneo',
@@ -5446,14 +5458,14 @@ extension on TranslationsIt {
 			'performanceOverlay.memory' => 'Memoria',
 			'performanceOverlay.uiFps' => 'FPS UI',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Software',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Attivo',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} errori)',

@@ -327,6 +327,10 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Servernamen immer in Hub-Titeln anzeigen.';
 	@override String get groupLibrariesByServer => 'Mediatheken nach Server gruppieren';
 	@override String get groupLibrariesByServerDescription => 'Sidebar-Bibliotheken nach Medienserver gruppieren.';
+	@override String get collapseServerLibrariesByDefault => 'Server-Mediatheken standardmäßig einklappen';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Mediathekenlisten unter jedem Server in der Seitenleiste standardmäßig eingeklappt starten.';
+	@override String get showHiddenLibrariesInSidebar => 'Ausgeblendete Mediatheken in der Seitenleiste anzeigen';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Den einklappbaren Bereich \'Ausgeblendet\' unter Mediatheken in der Seitenleiste anzeigen.';
 	@override String get alwaysKeepSidebarOpen => 'Seitenleiste immer geöffnet halten';
 	@override String get alwaysKeepSidebarOpenDescription => 'Seitenleiste bleibt erweitert und Inhaltsbereich passt sich an';
 	@override String get showUnwatchedCount => 'Anzahl nicht gesehener Folgen anzeigen';
@@ -1257,7 +1261,6 @@ class _Translations$connections$de extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Mit Plex anmelden oder mit einem Jellyfin- oder Emby-Server verbinden';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Zu ${displayName} hinzufügen: Plex, Jellyfin, Emby oder eine andere Profilverbindung';
 	@override String sessionExpiredOne({required Object name}) => 'Sitzung für ${name} abgelaufen';
-	@override String sessionExpiredMany({required Object count}) => 'Sitzungen für ${count} Server abgelaufen';
 	@override String accessDeniedOne({required Object name}) => '${name} verweigert diesem Konto den Zugriff';
 	@override String accessDeniedMany({required Object count}) => '${count} Server verweigern diesem Konto den Zugriff';
 	@override String get signInAgain => 'Erneut anmelden';
@@ -1754,6 +1757,9 @@ class _Translations$playlists$de extends Translations$playlists$en {
 	@override String get errorAdding => 'Konnte nicht zur Wiedergabeliste hinzugefügt werden';
 	@override String get errorReordering => 'Element der Wiedergabeliste konnte nicht neu geordnet werden';
 	@override String get errorRemoving => 'Konnte nicht aus der Wiedergabeliste entfernt werden';
+	@override String get rename => 'Wiedergabeliste umbenennen';
+	@override String get renamed => 'Wiedergabeliste umbenannt';
+	@override String get errorRenaming => 'Fehler beim Umbenennen der Wiedergabeliste';
 }
 
 // Path: music
@@ -3610,6 +3616,10 @@ extension on TranslationsDe {
 			'settings.showServerNameOnHubsDescription' => 'Servernamen immer in Hub-Titeln anzeigen.',
 			'settings.groupLibrariesByServer' => 'Mediatheken nach Server gruppieren',
 			'settings.groupLibrariesByServerDescription' => 'Sidebar-Bibliotheken nach Medienserver gruppieren.',
+			'settings.collapseServerLibrariesByDefault' => 'Server-Mediatheken standardmäßig einklappen',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Mediathekenlisten unter jedem Server in der Seitenleiste standardmäßig eingeklappt starten.',
+			'settings.showHiddenLibrariesInSidebar' => 'Ausgeblendete Mediatheken in der Seitenleiste anzeigen',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Den einklappbaren Bereich \'Ausgeblendet\' unter Mediatheken in der Seitenleiste anzeigen.',
 			'settings.alwaysKeepSidebarOpen' => 'Seitenleiste immer geöffnet halten',
 			'settings.alwaysKeepSidebarOpenDescription' => 'Seitenleiste bleibt erweitert und Inhaltsbereich passt sich an',
 			'settings.showUnwatchedCount' => 'Anzahl nicht gesehener Folgen anzeigen',
@@ -3906,12 +3916,12 @@ extension on TranslationsDe {
 			'themeEditor.colors' => 'Farben',
 			'themeEditor.preview' => 'Vorschau',
 			'themeEditor.slots.bg' => 'Hintergrund',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Oberfläche',
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Text',
 			'themeEditor.slots.textMuted' => 'Sekundärtext',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Akzent',
 			'themeEditor.opacity' => 'Deckkraft',
 			'themeEditor.hexHint' => '#RRGGBB oder #AARRGGBB',
@@ -4420,17 +4430,16 @@ extension on TranslationsDe {
 			'profiles.profileNameHint' => 'z. B. Gäste, Kinder, Wohnzimmer',
 			'profiles.pinProtectionOptional' => 'PIN-Schutz (optional)',
 			'profiles.pinExplain' => '4-stellige PIN zum Profilwechsel erforderlich.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Weiter',
 			'profiles.pinsDontMatch' => 'PINs stimmen nicht überein',
 			'profiles.tokenIdentityMismatch' => 'Das Plex-Profil-Token wurde einem unerwarteten Server zugeordnet',
 			'connections.sectionTitle' => 'Verbindungen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Verbindung hinzufügen',
 			'connections.addConnectionSubtitleNoProfile' => 'Mit Plex anmelden oder mit einem Jellyfin- oder Emby-Server verbinden',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Zu ${displayName} hinzufügen: Plex, Jellyfin, Emby oder eine andere Profilverbindung',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sitzung für ${name} abgelaufen',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Sitzungen für ${count} Server abgelaufen',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} verweigert diesem Konto den Zugriff',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} Server verweigern diesem Konto den Zugriff',
 			'connections.signInAgain' => 'Erneut anmelden',
@@ -4935,11 +4944,11 @@ extension on TranslationsDe {
 			'liveTv.recordSettings.endLate' => 'Später beenden (Sekunden)',
 			'liveTv.recordSettings.newOnly' => 'Nur neue Episoden',
 			'liveTv.recordSettings.anyChannel' => 'Auf jedem Sender aufnehmen',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyTime' => 'Zu jeder Zeit aufnehmen',
 			'liveTv.recordSettings.skipInLibrary' => 'Episoden überspringen, die schon in der Bibliothek sind',
 			'liveTv.recordSettings.keepUpTo' => 'Zu behaltende Episoden',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 behält alle Episoden',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Beginnt in ${minutes} Min.',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} um ${time}',
@@ -4994,6 +5003,9 @@ extension on TranslationsDe {
 			'playlists.errorAdding' => 'Konnte nicht zur Wiedergabeliste hinzugefügt werden',
 			'playlists.errorReordering' => 'Element der Wiedergabeliste konnte nicht neu geordnet werden',
 			'playlists.errorRemoving' => 'Konnte nicht aus der Wiedergabeliste entfernt werden',
+			'playlists.rename' => 'Wiedergabeliste umbenennen',
+			'playlists.renamed' => 'Wiedergabeliste umbenannt',
+			'playlists.errorRenaming' => 'Fehler beim Umbenennen der Wiedergabeliste',
 			'music.goToAlbum' => 'Zum Album',
 			'music.goToArtist' => 'Zum Interpreten',
 			'music.instantMix' => 'Instant-Mix',
@@ -5446,14 +5458,14 @@ extension on TranslationsDe {
 			'performanceOverlay.memory' => 'Speicher',
 			'performanceOverlay.uiFps' => 'UI-FPS',
 			'performanceOverlay.fps' => 'FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Software',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Aktiv',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} fehlgeschlagen)',

@@ -83,6 +83,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$downloads$es downloads = _Translations$downloads$es._(_root);
 	@override late final _Translations$shaders$es shaders = _Translations$shaders$es._(_root);
 	@override late final _Translations$companionRemote$es companionRemote = _Translations$companionRemote$es._(_root);
+	@override late final _Translations$deviceTransfer$es deviceTransfer = _Translations$deviceTransfer$es._(_root);
 	@override late final _Translations$videoSettings$es videoSettings = _Translations$videoSettings$es._(_root);
 	@override late final _Translations$performanceOverlay$es performanceOverlay = _Translations$performanceOverlay$es._(_root);
 	@override late final _Translations$externalPlayer$es externalPlayer = _Translations$externalPlayer$es._(_root);
@@ -193,6 +194,8 @@ class _Translations$common$es extends Translations$common$en {
 	@override String episodeNumberTitle({required Object number, required Object title}) => 'Episodio ${number} - ${title}';
 	@override String chapterNumber({required Object number}) => 'Capítulo ${number}';
 	@override String get reconnect => 'Reconectar';
+	@override String get offline => 'Desconectado';
+	@override String get online => 'En línea';
 	@override String get viewAll => 'Ver todo';
 	@override String get checkingNetwork => 'Comprobando red...';
 	@override String get loadingServers => 'Cargando servidores...';
@@ -327,6 +330,10 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get showServerNameOnHubsDescription => 'Mostrar siempre el nombre del servidor en los títulos de las secciones.';
 	@override String get groupLibrariesByServer => 'Agrupar bibliotecas por servidor';
 	@override String get groupLibrariesByServerDescription => 'Agrupar bibliotecas de la barra lateral por servidor multimedia.';
+	@override String get collapseServerLibrariesByDefault => 'Contraer bibliotecas de servidor por defecto';
+	@override String get collapseServerLibrariesByDefaultDescription => 'Comenzar con las listas de bibliotecas contraídas bajo cada servidor en la barra lateral.';
+	@override String get showHiddenLibrariesInSidebar => 'Mostrar bibliotecas ocultas en la barra lateral';
+	@override String get showHiddenLibrariesInSidebarDescription => 'Mostrar la sección plegable \'Ocultas\' bajo las bibliotecas en la barra lateral.';
 	@override String get alwaysKeepSidebarOpen => 'Mantener siempre la barra lateral abierta';
 	@override String get alwaysKeepSidebarOpenDescription => 'La barra lateral permanece expandida y el área de contenido se ajusta para adaptarse';
 	@override String get showUnwatchedCount => 'Mostrar el número de elementos no vistos';
@@ -1257,7 +1264,10 @@ class _Translations$connections$es extends Translations$connections$en {
 	@override String get addConnectionSubtitleNoProfile => 'Inicia sesión con Plex o conecta un servidor de Jellyfin o Emby';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Añadir a ${displayName}: Plex, Jellyfin, Emby u otra conexión de perfil';
 	@override String sessionExpiredOne({required Object name}) => 'Sesión caducada para ${name}';
-	@override String sessionExpiredMany({required Object count}) => 'Sesión caducada para ${count} servidores';
+	@override String sessionExpiredNamedMany({required Object names}) => 'Sesión caducada para ${names}';
+	@override String get sessionExpired => 'Sesión caducada';
+	@override String get expiredSessionsTitle => 'Sesiones de servidor caducadas';
+	@override String get expiredSessionsSubtitle => 'Los siguientes servidores requieren iniciar sesión de nuevo para restaurar el acceso:';
 	@override String accessDeniedOne({required Object name}) => '${name} denegó el acceso a esta cuenta';
 	@override String accessDeniedMany({required Object count}) => '${count} servidores denegaron el acceso a esta cuenta';
 	@override String get signInAgain => 'Iniciar sesión de nuevo';
@@ -1754,6 +1764,9 @@ class _Translations$playlists$es extends Translations$playlists$en {
 	@override String get errorAdding => 'Error al añadir a la lista de reproducción';
 	@override String get errorReordering => 'Error al reordenar el elemento de la lista de reproducción';
 	@override String get errorRemoving => 'Error al eliminar de la lista de reproducción';
+	@override String get rename => 'Renombrar lista de reproducción';
+	@override String get renamed => 'Lista de reproducción renombrada';
+	@override String get errorRenaming => 'Error al renombrar la lista de reproducción';
 }
 
 // Path: music
@@ -2062,6 +2075,60 @@ class _Translations$companionRemote$es extends Translations$companionRemote$en {
 	@override late final _Translations$companionRemote$remote$es remote = _Translations$companionRemote$remote$es._(_root);
 	@override late final _Translations$companionRemote$errors$es errors = _Translations$companionRemote$errors$es._(_root);
 	@override String get closedBeforeAuth => 'La conexión se cerró antes de la autenticación';
+}
+
+// Path: deviceTransfer
+class _Translations$deviceTransfer$es extends Translations$deviceTransfer$en {
+	_Translations$deviceTransfer$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Transferencia entre dispositivos cercanos (Wi-Fi)';
+	@override String get quickSetup => 'Configuración rápida desde otro dispositivo';
+	@override String get sendSetupToNearbyDevice => 'Enviar configuración a dispositivo cercano';
+	@override String get sendSetupToNearbyDeviceDescription => 'Clona tus servidores y ajustes a un televisor o teléfono cercano';
+	@override String get receiveSetupOnThisDevice => 'Recibir configuración en este dispositivo';
+	@override String get receiveSetupOnThisDeviceDescription => 'Muestra el código QR y PIN para recibir la configuración de otro dispositivo';
+	@override String get receiveTitle => 'Recibir configuración desde dispositivo';
+	@override String get receiveInstructions => 'Escanea con tu teléfono o selecciona "Enviar configuración" en Plezy en tu otro dispositivo:';
+	@override String get pinCode => 'CÓDIGO PIN';
+	@override String get waitingForIncoming => 'Esperando configuración entrante...';
+	@override String get applyingReceivedSetup => 'Aplicando servidores y ajustes recibidos...';
+	@override String get setupTransferredTitle => '¡Configuración transferida!';
+	@override String transferredSummary({required Object summary}) => 'Se transfirió ${summary}.';
+	@override String get setupAppliedSuccess => 'Configuración aplicada correctamente';
+	@override String receiveError({required Object error}) => 'Error al iniciar el receptor en la red local: ${error}';
+	@override String applyError({required Object error}) => 'Error al aplicar la configuración: ${error}';
+	@override String get generalError => 'Ocurrió un error durante la transferencia.';
+	@override String get sendTitle => 'Enviar configuración al dispositivo';
+	@override String get targetDevice => 'Dispositivo destino:';
+	@override String readyOnWifi({required Object ip}) => 'Listo en Wi-Fi local · ${ip}';
+	@override String get scanningNearbyDevices => 'Buscando dispositivos cercanos en Wi-Fi...';
+	@override String get cantFindDevice => '¿No encuentras el dispositivo? Ingresa la IP manualmente';
+	@override String get hideManualAddress => 'Ocultar dirección manual';
+	@override String get targetIp => 'Dirección IP destino';
+	@override String get targetIpHint => 'ej. 192.168.1.50';
+	@override String get port => 'Puerto';
+	@override String get portHint => '54321';
+	@override String get pinLabel => 'PIN de 6 dígitos mostrado en la pantalla destino';
+	@override String pinLabelDevice({required Object device}) => 'PIN de 6 dígitos en ${device}';
+	@override String get pinHint => 'ej. 482915';
+	@override String get includeInTransfer => 'Incluir en la transferencia:';
+	@override String get appAndPlayerSettings => 'Ajustes de la aplicación y reproductor';
+	@override String get appAndPlayerSettingsDescription => 'Tema, subtítulos, paso directo de audio, diseño';
+	@override String get serverAccountsAndLogins => 'Cuentas de servidor e inicios de sesión';
+	@override String get serverAccountsAndLoginsDescription => 'Servidores y credenciales de Plex y Jellyfin';
+	@override String get validationSelectTarget => 'Por favor selecciona un dispositivo destino o ingresa su dirección IP.';
+	@override String get validationValidPort => 'Por favor ingresa un número de puerto válido.';
+	@override String get validationEnterPin => 'Por favor ingresa el PIN de 6 dígitos mostrado en la pantalla destino.';
+	@override String get validationSelectItems => 'Por favor selecciona al menos un elemento para transferir.';
+	@override String sendToDevice({required Object device}) => 'Enviar a ${device}';
+	@override String get sendSetup => 'Enviar configuración';
+	@override String setupDeliveredSuccess({required Object device}) => '¡Configuración enviada a ${device} exitosamente!';
+	@override String serversCount({required Object count}) => '${count} servidores';
+	@override String playlistsCount({required Object count}) => '${count} listas de reproducción personalizadas';
+	@override String settingsCount({required Object count}) => '${count} ajustes';
 }
 
 // Path: videoSettings
@@ -3484,6 +3551,8 @@ extension on TranslationsEs {
 			'common.episodeNumberTitle' => ({required Object number, required Object title}) => 'Episodio ${number} - ${title}',
 			'common.chapterNumber' => ({required Object number}) => 'Capítulo ${number}',
 			'common.reconnect' => 'Reconectar',
+			'common.offline' => 'Desconectado',
+			'common.online' => 'En línea',
 			'common.viewAll' => 'Ver todo',
 			'common.checkingNetwork' => 'Comprobando red...',
 			'common.loadingServers' => 'Cargando servidores...',
@@ -3610,6 +3679,10 @@ extension on TranslationsEs {
 			'settings.showServerNameOnHubsDescription' => 'Mostrar siempre el nombre del servidor en los títulos de las secciones.',
 			'settings.groupLibrariesByServer' => 'Agrupar bibliotecas por servidor',
 			'settings.groupLibrariesByServerDescription' => 'Agrupar bibliotecas de la barra lateral por servidor multimedia.',
+			'settings.collapseServerLibrariesByDefault' => 'Contraer bibliotecas de servidor por defecto',
+			'settings.collapseServerLibrariesByDefaultDescription' => 'Comenzar con las listas de bibliotecas contraídas bajo cada servidor en la barra lateral.',
+			'settings.showHiddenLibrariesInSidebar' => 'Mostrar bibliotecas ocultas en la barra lateral',
+			'settings.showHiddenLibrariesInSidebarDescription' => 'Mostrar la sección plegable \'Ocultas\' bajo las bibliotecas en la barra lateral.',
 			'settings.alwaysKeepSidebarOpen' => 'Mantener siempre la barra lateral abierta',
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barra lateral permanece expandida y el área de contenido se ajusta para adaptarse',
 			'settings.showUnwatchedCount' => 'Mostrar el número de elementos no vistos',
@@ -3904,14 +3977,14 @@ extension on TranslationsEs {
 			'themeEditor.startFrom' => 'Partir de',
 			'themeEditor.startFromDescription' => 'Copia todos los colores de otro tema',
 			'themeEditor.colors' => 'Colores',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.preview' => 'Vista previa',
 			'themeEditor.slots.bg' => 'Fondo',
 			'themeEditor.slots.surface' => 'Superficie',
 			'themeEditor.slots.outline' => 'Contorno',
 			'themeEditor.slots.text' => 'Texto',
 			'themeEditor.slots.textMuted' => 'Texto secundario',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Acento',
 			'themeEditor.opacity' => 'Opacidad',
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
@@ -4418,19 +4491,22 @@ extension on TranslationsEs {
 			'profiles.failedToVerifyPin' => 'No se pudo verificar el PIN.',
 			'profiles.newProfile' => 'Nuevo perfil',
 			'profiles.profileNameHint' => 'p. ej., Invitados, Niños, Sala familiar',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinProtectionOptional' => 'Protección con PIN (opcional)',
 			'profiles.pinExplain' => 'Se requiere PIN de 4 dígitos para cambiar de perfil.',
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Los PIN no coinciden',
 			'profiles.tokenIdentityMismatch' => 'El token del perfil de Plex correspondía a un servidor inesperado',
 			'connections.sectionTitle' => 'Conexiones',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Añadir conexión',
 			'connections.addConnectionSubtitleNoProfile' => 'Inicia sesión con Plex o conecta un servidor de Jellyfin o Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Añadir a ${displayName}: Plex, Jellyfin, Emby u otra conexión de perfil',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sesión caducada para ${name}',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Sesión caducada para ${count} servidores',
+			'connections.sessionExpiredNamedMany' => ({required Object names}) => 'Sesión caducada para ${names}',
+			'connections.sessionExpired' => 'Sesión caducada',
+			'connections.expiredSessionsTitle' => 'Sesiones de servidor caducadas',
+			'connections.expiredSessionsSubtitle' => 'Los siguientes servidores requieren iniciar sesión de nuevo para restaurar el acceso:',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} denegó el acceso a esta cuenta',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servidores denegaron el acceso a esta cuenta',
 			'connections.signInAgain' => 'Iniciar sesión de nuevo',
@@ -4929,6 +5005,8 @@ extension on TranslationsEs {
 			'liveTv.guideReloadRequested' => 'Solicitada actualización de la guía',
 			'liveTv.guideReloadFailed' => 'No se pudo actualizar la guía',
 			'liveTv.rulesProcessRequested' => 'Solicitada reevaluación de reglas',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.rulesProcessFailed' => 'No se pudieron reevaluar las reglas de grabación',
 			'liveTv.recordShow' => 'Grabar programa',
 			'liveTv.recordSettings.startEarly' => 'Empezar antes (segundos)',
@@ -4938,8 +5016,6 @@ extension on TranslationsEs {
 			'liveTv.recordSettings.anyTime' => 'Grabar a cualquier hora',
 			'liveTv.recordSettings.skipInLibrary' => 'Omitir episodios que ya están en la biblioteca',
 			'liveTv.recordSettings.keepUpTo' => 'Episodios que conservar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 conserva todos los episodios',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Empieza en ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} a las ${time}',
@@ -4994,6 +5070,9 @@ extension on TranslationsEs {
 			'playlists.errorAdding' => 'Error al añadir a la lista de reproducción',
 			'playlists.errorReordering' => 'Error al reordenar el elemento de la lista de reproducción',
 			'playlists.errorRemoving' => 'Error al eliminar de la lista de reproducción',
+			'playlists.rename' => 'Renombrar lista de reproducción',
+			'playlists.renamed' => 'Lista de reproducción renombrada',
+			'playlists.errorRenaming' => 'Error al renombrar la lista de reproducción',
 			'music.goToAlbum' => 'Ir al álbum',
 			'music.goToArtist' => 'Ir al artista',
 			'music.instantMix' => 'Mezcla instantánea',
@@ -5378,6 +5457,51 @@ extension on TranslationsEs {
 			'companionRemote.errors.connectionLostAfterAttempts' => ({required Object attempts}) => 'Conexión perdida tras ${attempts} intentos',
 			'companionRemote.errors.connectionLost' => 'Conexión perdida',
 			'companionRemote.closedBeforeAuth' => 'La conexión se cerró antes de la autenticación',
+			'deviceTransfer.title' => 'Transferencia entre dispositivos cercanos (Wi-Fi)',
+			'deviceTransfer.quickSetup' => 'Configuración rápida desde otro dispositivo',
+			'deviceTransfer.sendSetupToNearbyDevice' => 'Enviar configuración a dispositivo cercano',
+			'deviceTransfer.sendSetupToNearbyDeviceDescription' => 'Clona tus servidores y ajustes a un televisor o teléfono cercano',
+			'deviceTransfer.receiveSetupOnThisDevice' => 'Recibir configuración en este dispositivo',
+			'deviceTransfer.receiveSetupOnThisDeviceDescription' => 'Muestra el código QR y PIN para recibir la configuración de otro dispositivo',
+			'deviceTransfer.receiveTitle' => 'Recibir configuración desde dispositivo',
+			'deviceTransfer.receiveInstructions' => 'Escanea con tu teléfono o selecciona "Enviar configuración" en Plezy en tu otro dispositivo:',
+			'deviceTransfer.pinCode' => 'CÓDIGO PIN',
+			'deviceTransfer.waitingForIncoming' => 'Esperando configuración entrante...',
+			'deviceTransfer.applyingReceivedSetup' => 'Aplicando servidores y ajustes recibidos...',
+			'deviceTransfer.setupTransferredTitle' => '¡Configuración transferida!',
+			'deviceTransfer.transferredSummary' => ({required Object summary}) => 'Se transfirió ${summary}.',
+			'deviceTransfer.setupAppliedSuccess' => 'Configuración aplicada correctamente',
+			'deviceTransfer.receiveError' => ({required Object error}) => 'Error al iniciar el receptor en la red local: ${error}',
+			'deviceTransfer.applyError' => ({required Object error}) => 'Error al aplicar la configuración: ${error}',
+			'deviceTransfer.generalError' => 'Ocurrió un error durante la transferencia.',
+			'deviceTransfer.sendTitle' => 'Enviar configuración al dispositivo',
+			'deviceTransfer.targetDevice' => 'Dispositivo destino:',
+			'deviceTransfer.readyOnWifi' => ({required Object ip}) => 'Listo en Wi-Fi local · ${ip}',
+			'deviceTransfer.scanningNearbyDevices' => 'Buscando dispositivos cercanos en Wi-Fi...',
+			'deviceTransfer.cantFindDevice' => '¿No encuentras el dispositivo? Ingresa la IP manualmente',
+			'deviceTransfer.hideManualAddress' => 'Ocultar dirección manual',
+			'deviceTransfer.targetIp' => 'Dirección IP destino',
+			'deviceTransfer.targetIpHint' => 'ej. 192.168.1.50',
+			'deviceTransfer.port' => 'Puerto',
+			'deviceTransfer.portHint' => '54321',
+			'deviceTransfer.pinLabel' => 'PIN de 6 dígitos mostrado en la pantalla destino',
+			'deviceTransfer.pinLabelDevice' => ({required Object device}) => 'PIN de 6 dígitos en ${device}',
+			'deviceTransfer.pinHint' => 'ej. 482915',
+			'deviceTransfer.includeInTransfer' => 'Incluir en la transferencia:',
+			'deviceTransfer.appAndPlayerSettings' => 'Ajustes de la aplicación y reproductor',
+			'deviceTransfer.appAndPlayerSettingsDescription' => 'Tema, subtítulos, paso directo de audio, diseño',
+			'deviceTransfer.serverAccountsAndLogins' => 'Cuentas de servidor e inicios de sesión',
+			'deviceTransfer.serverAccountsAndLoginsDescription' => 'Servidores y credenciales de Plex y Jellyfin',
+			'deviceTransfer.validationSelectTarget' => 'Por favor selecciona un dispositivo destino o ingresa su dirección IP.',
+			'deviceTransfer.validationValidPort' => 'Por favor ingresa un número de puerto válido.',
+			'deviceTransfer.validationEnterPin' => 'Por favor ingresa el PIN de 6 dígitos mostrado en la pantalla destino.',
+			'deviceTransfer.validationSelectItems' => 'Por favor selecciona al menos un elemento para transferir.',
+			'deviceTransfer.sendToDevice' => ({required Object device}) => 'Enviar a ${device}',
+			'deviceTransfer.sendSetup' => 'Enviar configuración',
+			'deviceTransfer.setupDeliveredSuccess' => ({required Object device}) => '¡Configuración enviada a ${device} exitosamente!',
+			'deviceTransfer.serversCount' => ({required Object count}) => '${count} servidores',
+			'deviceTransfer.playlistsCount' => ({required Object count}) => '${count} listas de reproducción personalizadas',
+			'deviceTransfer.settingsCount' => ({required Object count}) => '${count} ajustes',
 			'videoSettings.playbackSpeed' => 'Velocidad de reproducción',
 			'videoSettings.normalSpeed' => 'Normal',
 			'videoSettings.sleepTimerActive' => ({required Object duration}) => 'Activo (${duration})',
@@ -5395,6 +5519,8 @@ extension on TranslationsEs {
 			'videoSettings.hdrToneMappingFailed' => 'No se pudo cambiar el mapeo de tonos HDR; el modo anterior sigue activo.',
 			'videoSettings.audioOutput' => 'Salida de audio',
 			'videoSettings.performanceOverlay' => 'Indicador de rendimiento',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Envolvente',
@@ -5452,8 +5578,6 @@ extension on TranslationsEs {
 			'performanceOverlay.decoderMediatekHw' => 'HW de MediaTek',
 			'performanceOverlay.decoderExynosHw' => 'HW de Exynos',
 			'performanceOverlay.decoderSoftware' => 'Software',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Activo',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} con error)',

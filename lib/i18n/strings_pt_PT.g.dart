@@ -1262,7 +1262,6 @@ class _Translations$connections$pt_PT extends Translations$connections$pt {
 	@override String get addConnectionSubtitleNoProfile => 'Inicie sessão no Plex ou ligue um servidor Jellyfin ou Emby';
 	@override String addConnectionSubtitleScoped({required Object displayName}) => 'Adicionar a ${displayName}: Plex, Jellyfin, Emby ou outra ligação de perfil';
 	@override String sessionExpiredOne({required Object name}) => 'Sessão de ${name} expirada';
-	@override String sessionExpiredMany({required Object count}) => 'Sessões expiradas em ${count} servidores';
 	@override String accessDeniedOne({required Object name}) => '${name} negou o acesso a esta conta';
 	@override String accessDeniedMany({required Object count}) => '${count} servidores negaram o acesso a esta conta';
 	@override String get signInAgain => 'Iniciar sessão novamente';
@@ -4470,7 +4469,6 @@ extension on TranslationsPtPt {
 			'connections.addConnectionSubtitleNoProfile' => 'Inicie sessão no Plex ou ligue um servidor Jellyfin ou Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Adicionar a ${displayName}: Plex, Jellyfin, Emby ou outra ligação de perfil',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessão de ${name} expirada',
-			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessões expiradas em ${count} servidores',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} negou o acesso a esta conta',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servidores negaram o acesso a esta conta',
 			'connections.signInAgain' => 'Iniciar sessão novamente',
@@ -4975,9 +4973,9 @@ extension on TranslationsPtPt {
 			'liveTv.guideReloadFailed' => 'Não foi possível atualizar o guia',
 			'liveTv.rulesProcessRequested' => 'Reavaliação de regras pedida',
 			'liveTv.rulesProcessFailed' => 'Não foi possível reavaliar as regras de gravação',
+			'liveTv.recordShow' => 'Gravar programa',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.recordShow' => 'Gravar programa',
 			'liveTv.recordSettings.startEarly' => 'Começar antes (segundos)',
 			'liveTv.recordSettings.endLate' => 'Terminar depois (segundos)',
 			'liveTv.recordSettings.newOnly' => 'Apenas episódios novos',
@@ -5489,9 +5487,9 @@ extension on TranslationsPtPt {
 			'performanceOverlay.speed' => 'Velocidade',
 			'performanceOverlay.player' => 'Reprodutor',
 			'performanceOverlay.playMethod' => 'Método de reprodução',
+			'performanceOverlay.memory' => 'Memória',
 			_ => null,
 		} ?? switch (path) {
-			'performanceOverlay.memory' => 'Memória',
 			'performanceOverlay.uiFps' => 'UI FPS',
 			'performanceOverlay.fps' => 'FPS',
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
