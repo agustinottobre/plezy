@@ -48,6 +48,42 @@ class BuildWorkflowGuardTest(unittest.TestCase):
     def _workflow(self) -> str:
         return WORKFLOW.read_text(encoding="utf-8")
 
+    def _workflow_with_platforms(self) -> str:
+        """The workflow with the commented-out Windows jobs restored.
+
+        This fork builds no Windows, so those jobs are commented out between
+        BEGIN/END markers. The fixtures below mutate assertions that only exist
+        when the job does, so they start from the restored text. Markers keep
+        this independent of git remotes, which a CI checkout does not have.
+        """
+        workflow = self._workflow()
+        begin = workflow.find("  # BEGIN-WINDOWS")
+        end = workflow.find("  # END-WINDOWS")
+        if begin < 0 or end < 0:
+            return workflow
+        block = workflow[begin:end]
+        restored = "\n".join(
+            line[2:] if line.startswith("# ") else ("" if line == "#" else line)
+            for line in block.split("\n")
+        )
+        # drop the marker/comment header, keep the restored jobs
+        restored = restored[restored.index("  build-windows:") :] if "  build-windows:" in restored else restored
+        merged = workflow[:begin] + restored + workflow[end:]
+        # create-release must again list and gate the jobs we just restored,
+        # exactly as the shared workflow does.
+        merged = merged.replace(
+            "    # build-windows / package-windows are commented out in this fork.\n"
+            "    needs: [validate-trusted-ref, build-android, build-ios, build-macos, build-linux]",
+            "    needs: [validate-trusted-ref, build-android, build-ios, build-macos, build-windows, package-windows, build-linux]",
+        )
+        merged = merged.replace(
+            "needs['build-macos'].result == 'success' && needs['build-linux'].result == 'success' &&",
+            "needs['build-macos'].result == 'success' && needs['build-linux'].result == 'success' && "
+            "(needs['build-windows'].result == 'success' || needs['build-windows'].result == 'skipped') && "
+            "(inputs.build_windows || startsWith(github.ref, 'refs/tags/v')) &&",
+        )
+        return merged
+
     def _action(self) -> str:
         return SETUP_FLUTTER_GIT.read_text(encoding="utf-8")
 
@@ -55,7 +91,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         return WINDOWS_CMAKE.read_text(encoding="utf-8")
 
     def test_locked_root_signer_passes(self) -> None:
-        result = self._run(self._workflow())
+        result = self._run(self._workflow_with_platforms())
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("architecture matrix checks passed", result.stdout)
@@ -74,7 +110,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("refs/tags/${version}", result.stderr)
 
     def test_mutable_download_in_signing_step_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
+        workflow = self._workflow_with_platforms().replace(
             "          try {\n",
             "          Invoke-WebRequest -Uri https://raw.githubusercontent.com/example/main/sign.dart -OutFile sign.dart\n"
             "          try {\n",
@@ -88,7 +124,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("mutable or ad-hoc input: invoke-webrequest", result.stderr)
 
     def test_inline_dependency_resolution_in_signing_step_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
+        workflow = self._workflow_with_platforms().replace(
             "          try {\n",
             "          Set-Content -Path pubspec.yaml -Value 'dependencies: {}'\n"
             "          dart pub get\n"
@@ -103,7 +139,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("mutable or ad-hoc input: dart pub get", result.stderr)
 
     def test_downloaded_signer_execution_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
+        workflow = self._workflow_with_platforms().replace(
             "dart run auto_updater:sign_update plezy-windows-installer.exe $keyPath",
             "dart run sign.dart plezy-windows-installer.exe $keyPath",
             1,
@@ -115,7 +151,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("must execute the locked auto_updater package", result.stderr)
 
     def test_unlocked_install_is_rejected(self) -> None:
-        prefix, package_and_after = self._workflow().split("  package-windows:\n", 1)
+        prefix, package_and_after = self._workflow_with_platforms().split("  package-windows:\n", 1)
         workflow = prefix + "  package-windows:\n" + package_and_after.replace(
             "flutter pub get --enforce-lockfile --no-example",
             "flutter pub get",
@@ -128,7 +164,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("enforced root dependency lock", result.stderr)
 
     def test_missing_finally_cleanup_is_rejected(self) -> None:
-        workflow = self._workflow().replace("          } finally {\n", "          }\n", 1)
+        workflow = self._workflow_with_platforms().replace("          } finally {\n", "          }\n", 1)
 
         result = self._run(workflow)
 
@@ -136,7 +172,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("cleanup must run from a finally block", result.stderr)
 
     def test_libmpv_cache_without_lock_identity_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
+        workflow = self._workflow_with_platforms().replace(
             "hashFiles('mpv-build.lock.json')",
             "hashFiles('linux/packaging/native-inputs.json')",
             1,
@@ -148,7 +184,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("mpv-build lock", result.stderr)
 
     def test_windows_native_cache_without_lock_identity_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
+        workflow = self._workflow_with_platforms().replace(
             "hashFiles('windows/CMakeLists.txt', 'mpv-build.lock.json')",
             "hashFiles('windows/CMakeLists.txt')",
             1,
@@ -167,7 +203,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         )
         self.assertNotEqual(cmake, self._cmake())
 
-        result = self._run(self._workflow(), cmake=cmake)
+        result = self._run(self._workflow_with_platforms(), cmake=cmake)
 
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("not a literal", result.stderr)

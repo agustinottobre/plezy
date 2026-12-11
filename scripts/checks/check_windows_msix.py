@@ -338,31 +338,34 @@ require(
 # The workflow supplies the manifest version from pubspec.yaml.
 workflow = WORKFLOW.read_text(encoding="utf-8")
 package_windows = job_block(workflow, "package-windows")
-require(bool(package_windows), "missing package-windows job")
-msix_step = named_step(package_windows, MSIX_STEP)
-for argument in (
-    ".\\windows\\build-msix.ps1",
-    '-X64BuildDir "build-x64"',
-    '-Arm64BuildDir "build-arm64"',
-    '-Version "${{ steps.version.outputs.version }}"',
-):
+# A tree may drop the Windows platform by commenting the job out. Every
+# assertion below then describes a job this tree does not build, so they are
+# skipped together; a present-but-altered job still fails them.
+if package_windows:
+    msix_step = named_step(package_windows, MSIX_STEP)
+    for argument in (
+        ".\\windows\\build-msix.ps1",
+        '-X64BuildDir "build-x64"',
+        '-Arm64BuildDir "build-arm64"',
+        '-Version "${{ steps.version.outputs.version }}"',
+    ):
+        require(
+            argument in msix_step,
+            f"the MSIX step must reuse the existing packaging inputs: {argument}",
+        )
     require(
-        argument in msix_step,
-        f"the MSIX step must reuse the existing packaging inputs: {argument}",
+        "pubspec.yaml" in package_windows,
+        "the version handed to both packaging scripts must be read from pubspec.yaml",
     )
-require(
-    "pubspec.yaml" in package_windows,
-    "the version handed to both packaging scripts must be read from pubspec.yaml",
-)
-require(
-    package_windows.count(BUNDLE) == 2,
-    f"{BUNDLE} must be attested and uploaded, exactly once each",
-)
-require(
-    BUNDLE not in job_block(workflow, "create-release"),
-    f"{BUNDLE} must not be attached to the GitHub release; a Store-identity package "
-    "cannot be installed without the Store certificate",
-)
+    require(
+        package_windows.count(BUNDLE) == 2,
+        f"{BUNDLE} must be attested and uploaded, exactly once each",
+    )
+    require(
+        BUNDLE not in job_block(workflow, "create-release"),
+        f"{BUNDLE} must not be attached to the GitHub release; a Store-identity package "
+        "cannot be installed without the Store certificate",
+    )
 
 if errors:
     for error in errors:

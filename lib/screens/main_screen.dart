@@ -70,6 +70,7 @@ import '../focus/covered_route_focus_boundary.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/key_event_utils.dart';
 import 'discover_screen.dart';
+import 'playlist/playlists_screen.dart';
 import 'explore_screen.dart';
 import 'libraries/library_quick_picker_sheet.dart';
 import 'libraries/libraries_screen.dart';
@@ -1123,11 +1124,21 @@ class _MainScreenState extends State<MainScreen>
   /// dispatch here or interpret a canceled close as permission to force exit.
   Future<void> _exitDesktopGracefully() async {
     try {
-      await AppExitService.requestGracefulExit();
+      if (PlatformDetector.isDesktopOS()) {
+        await windowManager.setPreventClose(false);
+      }
+      final exited = await AppExitService.requestGracefulExit();
+      if (exited) {
+        exit(0);
+      }
     } catch (e, st) {
       appLogger.w('Graceful window close failed; destroying window', error: e, stackTrace: st);
       try {
+        if (PlatformDetector.isDesktopOS()) {
+          await windowManager.setPreventClose(false);
+        }
         await windowManager.destroy().timeout(const Duration(seconds: 3));
+        exit(0);
       } catch (fallbackError, fallbackStack) {
         appLogger.e('Window destruction failed; forcing exit', error: fallbackError, stackTrace: fallbackStack);
         exit(1);
@@ -1250,6 +1261,7 @@ class _MainScreenState extends State<MainScreen>
 
     return switch (tab) {
       NavigationTabId.discover => DiscoverScreen(key: _screenKeys[tab]),
+      NavigationTabId.playlists => PlaylistsScreen(key: _screenKeys[tab]),
       NavigationTabId.explore => ExploreScreen(key: _screenKeys[tab]),
       NavigationTabId.libraries => LibrariesScreen(
         key: _screenKeys[tab],
@@ -1989,7 +2001,12 @@ class _MainScreenState extends State<MainScreen>
     }
   }
 
-  static const _contentTabs = [NavigationTabId.discover, NavigationTabId.libraries, NavigationTabId.search];
+  static const _contentTabs = [
+    NavigationTabId.discover,
+    NavigationTabId.playlists,
+    NavigationTabId.libraries,
+    NavigationTabId.search,
+  ];
 
   Widget _buildBottomNavigationBar(BuildContext context, {required bool hideLabels}) {
     final tabs = _getBottomNavigationTabs(context);
