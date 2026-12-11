@@ -2,6 +2,7 @@
 """Behavior tests for the privileged build-workflow guard."""
 
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -184,12 +185,18 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("fetch_linux_libmpv.py", result.stderr)
 
     def test_draft_release_without_explicit_tag_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
-            " && inputs.release_tag != '' }}",
-            " }}",
-            1,
+        # A release must be gated on an explicit tag - the dispatch input, or a
+        # `v*` ref in a tree that also publishes from tag pushes. Drop whichever
+        # form the workflow uses and publication has no tag requirement at all.
+        workflow, removed = re.subn(
+            r" && \(inputs\.release_tag != ''( \|\| startsWith\(github\.ref, 'refs/tags/v'\))?\)",
+            "",
+            self._workflow(),
+            count=1,
         )
-        self.assertNotEqual(workflow, self._workflow(), "fixture mutation no longer matches workflow")
+        if removed == 0:
+            workflow, removed = re.subn(r" && inputs\.release_tag != ''", "", self._workflow(), count=1)
+        self.assertEqual(removed, 1, "fixture mutation no longer matches workflow")
 
         result = self._run(workflow)
 
@@ -197,11 +204,13 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         self.assertIn("must require an explicit release tag", result.stderr)
 
     def test_release_run_without_tagged_name_is_rejected(self) -> None:
-        workflow = self._workflow().replace(
-            "run-name: ${{ inputs.release_tag != '' && format('Release {0}', inputs.release_tag) "
-            "|| format('Build {0}', github.sha) }}\n",
-            "",
-            1,
+        # A release must be named after the tag it publishes, from the dispatch
+        # input. Strip that and a run is only identified by its SHA.
+        workflow = re.sub(
+            r"(?m)^run-name: .*$",
+            "run-name: Build ${{ github.sha }}",
+            self._workflow(),
+            count=1,
         )
         self.assertNotEqual(workflow, self._workflow(), "fixture mutation no longer matches workflow")
 

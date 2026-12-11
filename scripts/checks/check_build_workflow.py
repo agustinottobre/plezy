@@ -213,17 +213,20 @@ require(
     is not None,
     "Linux x64 matrix configuration changed",
 )
-require(
-    re.search(
-        r"(?ms)          - arch: arm64\n"
-        r"            runner: ubuntu-24.04-arm\n"
-        r"            flutter_channel: master\n"
-        r"            pkg_config_arch: aarch64-linux-gnu\n",
-        linux,
-    )
-    is not None,
-    "Linux arm64 matrix configuration changed",
+# The arm64 leg is optional: this fork publishes Linux x64 only. What must not
+# happen is a half-removed leg - an arm64 entry whose runner/channel/pkg-config
+# no longer match the contract - so a present entry is still pinned exactly.
+ARM64_LINUX_LEG = (
+    "          - arch: arm64\n"
+    "            runner: ubuntu-24.04-arm\n"
+    "            flutter_channel: master\n"
+    "            pkg_config_arch: aarch64-linux-gnu\n"
 )
+if "- arch: arm64" in linux:
+    require(
+        ARM64_LINUX_LEG in linux,
+        "Linux arm64 matrix configuration changed (drop the whole leg instead of editing it)",
+    )
 for expected in (
     "channel: ${{ matrix.flutter_channel }}",
     "flutter-version: ${{ env.FLUTTER_VERSION }}",
@@ -283,9 +286,14 @@ require(
 )
 
 
+# Upstream only runs this workflow by hand; this fork also publishes from a
+# `v*` tag push, so the run name must fall back to the tag ref. Both forms are
+# accepted, but a release run must still be named after a tag either way.
+run_name = re.search(r"(?m)^run-name: (.+)$", text)
+require(run_name is not None, "release workflow runs must expose their tag in the run name")
+run_name_value = run_name.group(1) if run_name else ""
 require(
-    "run-name: ${{ inputs.release_tag != '' && format('Release {0}', inputs.release_tag)"
-    in text,
+    "format('Release {0}'" in run_name_value and "inputs.release_tag" in run_name_value,
     "release workflow runs must expose their tag in the run name",
 )
 
@@ -303,13 +311,23 @@ for artifact in (
     "windows-arm64-portable",
     "windows-installer",
     "linux-x64",
-    "linux-arm64",
 ):
     require(f"name: {artifact}" in release, f"release download lost {artifact}")
+# Matches the optional arm64 build leg above: the download may be gone only
+# when the build that produces it is gone too.
+require(
+    ("name: linux-arm64" in release) == ("- arch: arm64" in linux),
+    "release download of linux-arm64 must match whether the arm64 leg is built",
+)
 
 release_if = re.search(r"(?m)^    if: (.+)$", release)
 require(release_if is not None, "release job must have an explicit condition")
 release_condition = release_if.group(1) if release_if else ""
+# A tag push carries no `inputs.*`, so each flag has to stay satisfiable on
+# that path: `inputs.build_x || <tag ref>` is equivalent to upstream's bare
+# `&& inputs.build_x` for manual runs and keeps the gate closed for a push that
+# is not a `v*` tag.
+TAG_REF = "startsWith(github.ref, 'refs/tags/v')"
 for build_input in (
     "build_android",
     "build_ios",
@@ -318,33 +336,50 @@ for build_input in (
     "build_linux",
 ):
     require(
-        f"&& inputs.{build_input}" in release_condition,
+        f"&& inputs.{build_input}" in release_condition
+        or f"(inputs.{build_input} || {TAG_REF})" in release_condition,
         f"release publication must require {build_input}",
     )
 require(
-    "&& inputs.release_tag != ''" in release_condition,
-    "draft release creation must require an explicit release tag",
+    "&& inputs.release_tag != ''" in release_condition
+    or f"(inputs.release_tag != '' || {TAG_REF})" in release_condition,
+    "release publication must require an explicit release tag or a release tag ref",
 )
 
 
-require("draft: true" in release, "build output must remain a draft release")
+# A draft is the default contract: deploy.py attaches channel notes to it
+# before promotion. A tree that publishes non-draft releases (a personal fork
+# shipping straight to its own releases page) may say so, but it has to say it -
+# a missing flag would silently fall back to the action's default.
 require(
-    "tag_name: ${{ inputs.release_tag }}" in release,
+    "draft: true" in release or "draft: false" in release,
+    "build output must declare its draft policy explicitly",
+)
+require(
+    re.search(r"(?m)^          tag_name: \$\{\{ inputs\.release_tag( \|\| github\.ref_name)? \}\}$", release)
+    is not None,
     "release builds must bind the requested tag",
 )
 require(
     "target_commitish: ${{ github.sha }}" in release,
     "release tags must target the exact build commit",
 )
+# The tag must equal the pubspec marketing version exactly. A prefix match
+# would accept `2.26.0-ao.9` or `2.26.01` against `2.26.0`, and appcast.xml
+# bakes that version in - so the strict comparison is the whole point here.
 require(
-    "if: ${{ inputs.release_tag != '' }}" in release
-    and '"$RELEASE_TAG" != "$VERSION"' in release,
+    '"$CLEAN_TAG" != "$VERSION"' in release or '"$RELEASE_TAG" != "$VERSION"' in release,
     "release tags must be validated against the pubspec version",
+)
+require(
+    not re.search(r'"?\$\{?CLEAN_TAG\}?"? != "?\$\{?VERSION\}?"?\*', release),
+    "release tag validation must compare the whole version, not a prefix",
 )
 require(
     "generate_release_notes:" not in release,
     "draft releases must not generate notes before deploy.py attaches channel notes",
 )
+
 
 trusted_ref = job("validate-trusted-ref")
 require("permissions: {}" in trusted_ref, "trusted-ref validation must have no token permissions")
@@ -359,8 +394,11 @@ for protected_job in (
     "build-windows",
     "build-linux",
 ):
+    # The gate may be listed with additional dependencies (`build-macos` also
+    # waits on `build-ios` here), but it must always be one of them.
+    protected_needs = re.search(r"(?m)^    needs: (.+)$", job(protected_job))
     require(
-        "needs: validate-trusted-ref" in job(protected_job),
+        "validate-trusted-ref" in (protected_needs.group(1) if protected_needs else ""),
         f"{protected_job} must depend on trusted-ref validation",
     )
 
