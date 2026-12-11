@@ -238,7 +238,7 @@ class PlexAuthService {
     final servers = <PlexServer>[];
     final invalidServers = <Map<String, dynamic>>[];
 
-    for (final resource in resources.where((r) => r['provides'] == 'server')) {
+    for (final resource in resources.where(_isBrowsableResource)) {
       try {
         final server = PlexServer.fromJson(resource as Map<String, dynamic>);
         servers.add(server);
@@ -249,7 +249,6 @@ class PlexAuthService {
       }
     }
 
-    // If we have invalid servers but some valid ones, that's okay
     // If we have no valid servers but some invalid ones, throw with debug info
     if (servers.isEmpty && invalidServers.isNotEmpty) {
       throw ServerParsingException(
@@ -344,6 +343,28 @@ class _ConnectionCandidate {
   final bool isHttps;
 
   const _ConnectionCandidate(this.connection, this.url, this.isPlexDirectUri, this.isHttps);
+}
+
+/// Whether a `/resources` entry is worth connecting to as a media server.
+///
+/// plex.tv advertises the role in `provides`, and it is not always the plain
+/// `server` role a self-hosted PMS reports. A portal or relay share — the kind
+/// Plex Web renders as an ordinary server, fronting a library the account does
+/// not own — arrives as `provides="controller"`, carrying its own anonymous
+/// access token and `sourceTitle`. Filtering on `== 'server'` alone drops those
+/// silently at discovery, before any library code runs, so a server the user can
+/// see and open in Plex Web is missing from every library list here.
+///
+/// Roles are comma-separated and an entry may hold several, so match the set
+/// rather than the exact string. Anything without a browsable role is still
+/// skipped: clients, players and controllers-only entries expose no
+/// `/media/providers`.
+bool _isBrowsableResource(Object? resource) {
+  if (resource is! Map) return false;
+  final provides = resource['provides'];
+  if (provides is! String) return false;
+  final roles = provides.split(',');
+  return roles.contains('server') || roles.contains('controller');
 }
 
 /// Represents a Plex Media Server

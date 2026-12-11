@@ -135,6 +135,75 @@ void main() {
       expect(servers.single.connections.first.relay, isFalse);
       expect(servers.single.connections.first.ipv6, isFalse);
     });
+
+    group('resource roles', () {
+      Future<List<PlexServer>> fetch(List<Map<String, dynamic>> resources) async {
+        final client = MediaServerHttpClient(
+          client: MockClient(
+            (_) async => http.Response(jsonEncode(resources), 200, headers: {'content-type': 'application/json'}),
+          ),
+        );
+        addTearDown(client.close);
+        return PlexAuthService.forTesting(http: client).fetchServers('token');
+      }
+
+      // A portal/relay share is advertised with `provides="controller"` and its
+      // own anonymous token; Plex Web lists it as a server, so dropping it at
+      // discovery hid the whole server from every library surface.
+      test('keeps a controller resource as a browsable server', () async {
+        final portal = _serverJson()
+          ..['name'] = 'TX-PLEX'
+          ..['clientIdentifier'] = 'portal-1'
+          ..['accessToken'] = 'anonymous-portal-token'
+          ..['owned'] = '0'
+          ..['provides'] = 'controller'
+          ..['sourceTitle'] = 'Someone Else';
+
+        final servers = await fetch([portal]);
+
+        expect(servers.single.name, 'TX-PLEX');
+        expect(servers.single.clientIdentifier, 'portal-1');
+        expect(servers.single.owned, isFalse, reason: 'a portal must not unlock the destructive admin menu');
+      });
+
+      test('preserves a controller resource\'s own token instead of the account token', () async {
+        final portal = _serverJson()
+          ..['clientIdentifier'] = 'portal-1'
+          ..['accessToken'] = 'anonymous-portal-token'
+          ..['provides'] = 'controller';
+
+        final servers = await fetch([portal]);
+
+        // Replacing this with the account's user token yields HTTP 401 on the
+        // portal; only the token plex.tv handed out authenticates to it.
+        expect(servers.single.accessToken, 'anonymous-portal-token');
+      });
+
+      test('matches a multi-role resource that also advertises server', () async {
+        final multiRole = _serverJson()
+          ..['clientIdentifier'] = 'multi-1'
+          ..['provides'] = 'controller,server';
+
+        final servers = await fetch([multiRole]);
+
+        expect(servers.single.clientIdentifier, 'multi-1');
+      });
+
+      test('still ignores resources with no browsable role', () async {
+        final player = _serverJson()
+          ..['clientIdentifier'] = 'player-1'
+          ..['provides'] = 'client,player';
+        final bare = _serverJson()
+          ..['clientIdentifier'] = 'bare-1'
+          ..['provides'] = 'client';
+        final noRole = _serverJson()..['clientIdentifier'] = 'roleless-1';
+        noRole.remove('provides');
+
+        final servers = await fetch([player, bare, noRole, _serverJson()]);
+
+        expect(servers.map((server) => server.clientIdentifier), ['srv-1']);
+      });
+    });
   });
 }
 
