@@ -343,12 +343,16 @@ jobs:
             simulator_runtime: ""
             simulator_platform: ""
             static_destination: platform=macOS
-          - platform: tvOS
-            project_directory: tvos
-            workspace: tvos/Runner.xcworkspace
-            simulator_runtime: tvOS
-            simulator_platform: tvOS
-            static_destination: ""
+          # tvOS is not built by this fork (Android, Android TV, iOS, macOS
+          # Intel and Linux x64 only). Uncomment to run its reliability tests
+          # again; the tvOS-specific steps below are guarded by
+          # `matrix.platform == 'tvOS'` and stay inert while it is absent.
+          # - platform: tvOS
+          #   project_directory: tvos
+          #   workspace: tvos/Runner.xcworkspace
+          #   simulator_runtime: tvOS
+          #   simulator_platform: tvOS
+          #   static_destination: ""
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

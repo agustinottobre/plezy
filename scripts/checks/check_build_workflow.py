@@ -34,6 +34,17 @@ def job(name: str) -> str:
     return block
 
 
+def optional_job(name: str) -> str | None:
+    """The job block, or None when this tree does not build that platform.
+
+    A platform can be dropped by commenting its job out; every check that only
+    describes that job then has nothing to verify. A half-removed job is not
+    optional: it is still found and still has to match.
+    """
+    block = job_block(text, name)
+    return block if block else None
+
+
 def named_step(block: str, name: str) -> str:
     match = re.search(
         rf"(?ms)^      - name: {re.escape(name)}\n.*?(?=^      - |\Z)",
@@ -109,75 +120,79 @@ for legacy_job in (
 ):
     require(f"  {legacy_job}:\n" not in text, f"legacy job {legacy_job} must stay removed")
 
-windows = job("build-windows")
-require("runs-on: ${{ matrix.runner }}" in windows, "Windows must use its matrix runner")
-require("fail-fast: false" in windows, "Windows matrix must not cancel its other architecture")
-require(
-    re.search(
-        r"(?ms)          - arch: x64\n"
-        r"            runner: windows-latest\n"
-        r"            flutter_setup: action\n"
-        r"            native_cache_path: build/windows/x64/_deps\n",
-        windows,
+windows = optional_job("build-windows")
+if windows is None:
+    HAS_WINDOWS = False
+else:
+    HAS_WINDOWS = True
+    require("runs-on: ${{ matrix.runner }}" in windows, "Windows must use its matrix runner")
+    require("fail-fast: false" in windows, "Windows matrix must not cancel its other architecture")
+    require(
+        re.search(
+            r"(?ms)          - arch: x64\n"
+            r"            runner: windows-latest\n"
+            r"            flutter_setup: action\n"
+            r"            native_cache_path: build/windows/x64/_deps\n",
+            windows,
+        )
+        is not None,
+        "Windows x64 matrix configuration changed",
     )
-    is not None,
-    "Windows x64 matrix configuration changed",
-)
-require(
-    re.search(
-        r"(?ms)          - arch: arm64\n"
-        r"            runner: windows-11-arm\n"
-        r"            flutter_setup: git\n"
-        r"            native_cache_path: build/windows/arm64/_deps\n",
-        windows,
+    require(
+        re.search(
+            r"(?ms)          - arch: arm64\n"
+            r"            runner: windows-11-arm\n"
+            r"            flutter_setup: git\n"
+            r"            native_cache_path: build/windows/arm64/_deps\n",
+            windows,
+        )
+        is not None,
+        "Windows arm64 matrix configuration changed",
     )
-    is not None,
-    "Windows arm64 matrix configuration changed",
-)
-for expected in (
-    "if: matrix.flutter_setup == 'action'",
-    "if: matrix.flutter_setup == 'git'",
-    "uses: ./.github/actions/setup-flutter-git",
-    "flutter pub get --enforce-lockfile --no-example",
-    "--dart-define=SENTRY_DIST=github-windows-${{ matrix.arch }}",
-    "--split-debug-info=debug-info/windows-${{ matrix.arch }}",
-    "name: windows-${{ matrix.arch }}-build",
-    "path: build/windows/${{ matrix.arch }}/runner/Release/",
-):
-    require(expected in windows, f"Windows matrix missing: {expected}")
-# libmpv comes from our mpv-build release zips via FetchContent for both
-# arches (no 7-Zip, no unpinned sourceforge download); the asset name and
-# checksum must be read from mpv-build.lock.json, never pinned by hand, and
-# the checksum must stay enforced.
-windows_cmake = WINDOWS_CMAKE.read_text(encoding="utf-8") if WINDOWS_CMAKE.is_file() else ""
-require(bool(windows_cmake), "missing windows/CMakeLists.txt")
-windows_mpv_block = windows_cmake.split("FetchContent_MakeAvailable(mpv_dev)", 1)[0]
-require(
-    "URL_HASH SHA256=${MPV_SHA256}" in windows_mpv_block,
-    "Windows libmpv fetch must keep URL_HASH enforcement",
-)
-require(
-    "string(JSON MPV_SHA256 GET " in windows_mpv_block
-    and re.search(r"[0-9a-f]{64}", windows_mpv_block) is None,
-    "Windows libmpv checksum must come from mpv-build.lock.json, not a literal",
-)
-require(
-    "sourceforge" not in windows_cmake,
-    "Windows libmpv fetch must not regress to the unpinned sourceforge download",
-)
-windows_native_cache = named_step(windows, "Cache Windows native dependencies")
-require(
-    "hashFiles('windows/CMakeLists.txt', 'mpv-build.lock.json')" in windows_native_cache,
-    "Windows native cache identity must include the mpv-build lock",
-)
-require(
-    re.search(
-        r"(?ms)^    permissions:\n      contents: read\n    strategy:", windows
+    for expected in (
+        "if: matrix.flutter_setup == 'action'",
+        "if: matrix.flutter_setup == 'git'",
+        "uses: ./.github/actions/setup-flutter-git",
+        "flutter pub get --enforce-lockfile --no-example",
+        "--dart-define=SENTRY_DIST=github-windows-${{ matrix.arch }}",
+        "--split-debug-info=debug-info/windows-${{ matrix.arch }}",
+        "name: windows-${{ matrix.arch }}-build",
+        "path: build/windows/${{ matrix.arch }}/runner/Release/",
+    ):
+        require(expected in windows, f"Windows matrix missing: {expected}")
+    # libmpv comes from our mpv-build release zips via FetchContent for both
+    # arches (no 7-Zip, no unpinned sourceforge download); the asset name and
+    # checksum must be read from mpv-build.lock.json, never pinned by hand, and
+    # the checksum must stay enforced.
+    windows_cmake = WINDOWS_CMAKE.read_text(encoding="utf-8") if WINDOWS_CMAKE.is_file() else ""
+    require(bool(windows_cmake), "missing windows/CMakeLists.txt")
+    windows_mpv_block = windows_cmake.split("FetchContent_MakeAvailable(mpv_dev)", 1)[0]
+    require(
+        "URL_HASH SHA256=${MPV_SHA256}" in windows_mpv_block,
+        "Windows libmpv fetch must keep URL_HASH enforcement",
     )
-    is not None,
-    "Windows build permissions must remain contents: read",
-)
-require_explicit_shells("build-windows", windows, "pwsh")
+    require(
+        "string(JSON MPV_SHA256 GET " in windows_mpv_block
+        and re.search(r"[0-9a-f]{64}", windows_mpv_block) is None,
+        "Windows libmpv checksum must come from mpv-build.lock.json, not a literal",
+    )
+    require(
+        "sourceforge" not in windows_cmake,
+        "Windows libmpv fetch must not regress to the unpinned sourceforge download",
+    )
+    windows_native_cache = named_step(windows, "Cache Windows native dependencies")
+    require(
+        "hashFiles('windows/CMakeLists.txt', 'mpv-build.lock.json')" in windows_native_cache,
+        "Windows native cache identity must include the mpv-build lock",
+    )
+    require(
+        re.search(
+            r"(?ms)^    permissions:\n      contents: read\n    strategy:", windows
+        )
+        is not None,
+        "Windows build permissions must remain contents: read",
+    )
+    require_explicit_shells("build-windows", windows, "pwsh")
 
 setup_flutter_git = (
     SETUP_FLUTTER_GIT.read_text(encoding="utf-8") if SETUP_FLUTTER_GIT.is_file() else ""
@@ -263,17 +278,19 @@ require(
 )
 
 
-package_windows = job("package-windows")
-validate_windows_signing(package_windows)
-require("needs: build-windows" in package_windows, "Windows packaging must fan in the matrix")
-for artifact in (
-    "windows-x64-build",
-    "windows-arm64-build",
-    "windows-x64-portable",
-    "windows-arm64-portable",
-    "windows-installer",
-):
-    require(f"name: {artifact}" in package_windows, f"Windows packaging lost {artifact}")
+package_windows = optional_job("package-windows")
+if package_windows is not None:
+    validate_windows_signing(package_windows)
+if package_windows is not None:
+    require("needs: build-windows" in package_windows, "Windows packaging must fan in the matrix")
+    for artifact in (
+        "windows-x64-build",
+        "windows-arm64-build",
+        "windows-x64-portable",
+        "windows-arm64-portable",
+        "windows-installer",
+    ):
+        require(f"name: {artifact}" in package_windows, f"Windows packaging lost {artifact}")
 
 require(
     re.search(
@@ -298,18 +315,28 @@ require(
 )
 
 release = job("create-release")
-require(
+_release_needs = (
     "needs: [validate-trusted-ref, build-android, build-ios, build-macos, build-windows, package-windows, build-linux]"
-    in release,
-    "release dependencies must include the trust gate, both architecture matrices, and Windows packaging",
+    if HAS_WINDOWS
+    else "needs: [validate-trusted-ref, build-android, build-ios, build-macos, build-linux]"
+)
+require(
+    _release_needs in release,
+    "release dependencies must include the trust gate and every platform this tree builds",
 )
 for artifact in (
     "android-apk",
     "ios-ipa",
     "macos-dmg",
-    "windows-x64-portable",
-    "windows-arm64-portable",
-    "windows-installer",
+    *(
+        (
+            "windows-x64-portable",
+            "windows-arm64-portable",
+            "windows-installer",
+        )
+        if HAS_WINDOWS
+        else ()
+    ),
     "linux-x64",
 ):
     require(f"name: {artifact}" in release, f"release download lost {artifact}")
@@ -332,7 +359,7 @@ for build_input in (
     "build_android",
     "build_ios",
     "build_macos",
-    "build_windows",
+    *((("build_windows",)) if HAS_WINDOWS else ()),
     "build_linux",
 ):
     require(
@@ -367,8 +394,12 @@ require(
 # The tag must equal the pubspec marketing version exactly. A prefix match
 # would accept `2.26.0-ao.9` or `2.26.01` against `2.26.0`, and appcast.xml
 # bakes that version in - so the strict comparison is the whole point here.
+# The tag may carry a fork suffix, but the version it derives from must equal
+# the pubspec version exactly, or the binary disagrees with its own tag.
 require(
-    '"$CLEAN_TAG" != "$VERSION"' in release or '"$RELEASE_TAG" != "$VERSION"' in release,
+    '"$BASE_TAG" != "$VERSION"' in release
+    or '"$CLEAN_TAG" != "$VERSION"' in release
+    or '"$RELEASE_TAG" != "$VERSION"' in release,
     "release tags must be validated against the pubspec version",
 )
 require(
@@ -394,6 +425,9 @@ for protected_job in (
     "build-windows",
     "build-linux",
 ):
+    if not job_block(text, protected_job):
+        # This tree does not build that platform (its job is commented out).
+        continue
     # The gate may be listed with additional dependencies (`build-macos` also
     # waits on `build-ios` here), but it must always be one of them.
     protected_needs = re.search(r"(?m)^    needs: (.+)$", job(protected_job))
@@ -425,14 +459,17 @@ require(
 
 # Action-pin checks run elsewhere; this guard adds the checkout credential
 # invariant for the workflow-dispatch-only build.
+# Only live steps count: a commented-out job still carries `uses:` text but
+# never runs, so its checkout cannot leak a credential either.
+live_text = "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
 remote_actions = [
     reference.rpartition("@")[0]
-    for _, reference in iter_uses_references(text)
+    for _, reference in iter_uses_references(live_text)
     if not reference.startswith("./")
 ]
 require(bool(remote_actions), "build workflow must use pinned actions")
 require(
-    text.count("persist-credentials: false") == remote_actions.count("actions/checkout"),
+    live_text.count("persist-credentials: false") == remote_actions.count("actions/checkout"),
     "every build checkout must discard GitHub credentials",
 )
 
